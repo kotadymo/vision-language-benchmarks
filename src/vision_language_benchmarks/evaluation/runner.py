@@ -260,6 +260,10 @@ def _make_result(
             "global_embedding_dimension",
             model.global_embedding_dimension,
         ),
+        "token_embedding_dimension": adapter_metadata.get("token_embedding_dimension"),
+        "embedding_representation": adapter_metadata.get("embedding_representation"),
+        "retrieval_head": adapter_metadata.get("retrieval_head"),
+        "embedding_strategy": adapter_metadata.get("embedding_strategy"),
         "experimental_languages": list(model.experimental_languages),
         "expected_checkpoint_components": [
             asdict(component) for component in model.expected_checkpoint_components
@@ -267,6 +271,10 @@ def _make_result(
         "checkpoint_components": adapter_metadata.get("checkpoint_components"),
         "model_library": adapter_metadata.get("model_library"),
         "model_library_version": adapter_metadata.get("model_library_version"),
+        "model_library_source_revision": adapter_metadata.get(
+            "model_library_source_revision",
+            model.repository_revision,
+        ),
         "model_compatibility_note": model.compatibility_note,
         "checkpoint_sha256": adapter_metadata.get("checkpoint_sha256"),
         "checkpoint_files": adapter_metadata.get("checkpoint_files"),
@@ -356,6 +364,15 @@ def _make_result(
         "text_id_order_hash": evaluation.get("text_id_order_hash"),
         "text_id_scheme": evaluation.get("text_id_scheme"),
         "positive_pair_count": evaluation.get("positive_pair_count"),
+        "qrel_row_count": evaluation.get("qrel_row_count"),
+        "filtered_non_english_qrel_count": evaluation.get(
+            "filtered_non_english_qrel_count"
+        ),
+        "retrieval_direction": evaluation.get("retrieval_direction"),
+        "retrieval_metric": evaluation.get("retrieval_metric"),
+        "retrieval_scoring_method": evaluation.get("retrieval_scoring_method"),
+        "maxsim_query_batch_size": evaluation.get("maxsim_query_batch_size"),
+        "maxsim_document_batch_size": evaluation.get("maxsim_document_batch_size"),
         "device": actual_device,
         "requested_device": requested_device,
         **hardware,
