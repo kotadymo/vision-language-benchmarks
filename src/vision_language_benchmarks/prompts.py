@@ -98,6 +98,9 @@ def classification_prompt_groups(
         elif model_key == "openvlclip_qwen3_vl_embedding_2b":
             templates = ("{c}",)
             prompt_policy = "qwen3_vl_default_instruction_spaced_labels"
+        elif model_key == "openvlclip_clipstral":
+            templates = (CLIP_SINGLE_TEMPLATE,)
+            prompt_policy = "clipstral_single_photo_template"
         elif model_key == "dinov2_dinotxt":
             templates = (DINOTXT_SINGLE_TEMPLATE,)
             prompt_policy = "dinotxt_p1_single_photo_template"

@@ -81,6 +81,35 @@ explains why that historical result is context rather than a controlled quality 
 - [Classification and retrieval plots](results/openvlclip-v0.7.0/plots/) ·
   [model and dataset license notes](docs/model-and-dataset-licenses.md)
 
+## OpenVLCLIP v0.9.0 Clipstral benchmark
+
+The v0.9.0 integration adds Mistral Multimodal Embed 1B (Clipstral), with native 1024D
+embeddings. Six full-dataset CUDA FP32 runs use benchmark source commit
+`94ab53e70fc77ef426f83c9634215232583d9eac`, the OpenVLCLIP v0.9.0 source revision
+`dbcf10a560f4d33c9fe4012b1ee2772504aee147`, and the pinned Mistral checkpoint revision
+`4d0e936674cff0439f1727058fcf98fc15066090`. All CIFAR runs use 10,000 test images; both
+XM3600 runs use 3,600 images and `official_first_caption`.
+
+**Selected results · Top-1 / Top-5 for CIFAR; XM3600 R@1 · T→I / I→T (%)**
+
+| Condition | Clipstral | EmbeddingGemma 2 (768D) |
+|---|---:|---:|
+| CIFAR-10 P0 | 23.12 / 68.72 | 94.66 / 99.84 |
+| CIFAR-100 P0 | 5.78 / 20.98 | 76.08 / 92.92 |
+| XM3600 English P2 | 54.28 / 57.47 | 58.61 / 59.50 |
+| XM3600 Japanese P2 · exploratory | 77.47 / 81.97 | 80.14 / 79.61 |
+
+P0 and model-specific P1 use different prompt policies; the report contains P1 scores,
+Recall@5/Recall@10, throughput, memory, matched comparisons, and per-run provenance. Japanese
+XM3600 results are exploratory.
+
+- [Campaign report](results/openvlclip-v0.9.0-clipstral/report.md) ·
+  [summary CSV](results/openvlclip-v0.9.0-clipstral/summary.csv) ·
+  [matched model-comparison CSV](results/openvlclip-v0.9.0-clipstral/model-comparison.csv)
+- [Raw results](results/openvlclip-v0.9.0-clipstral/raw/) ·
+  [run status](results/openvlclip-v0.9.0-clipstral/run-status.json) ·
+  [result lifecycle](results/openvlclip-v0.9.0-clipstral/validation/result-lifecycle.json)
+
 ## Verified v0.1.0 results
 
 The v0.1.0 raw archive contains 45 completed full-dataset CUDA FP32 records on an NVIDIA

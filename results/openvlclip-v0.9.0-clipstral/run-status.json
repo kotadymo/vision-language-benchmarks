@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at_utc": "2026-12-01T14:24:57Z",
+  "suite": "openvlclip-v0.9.0-clipstral",
+  "status": "completed",
+  "benchmark_source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+  "uv_lock_sha256": "8eab5495014cf3bf42d0ece1760f5dc9b8ec092b858edf6e7b078d37a630c3ee",
+  "model_library": "openvlclip==0.9.0",
+  "model_source": {
+    "repository": "kotadymo/openvlclip",
+    "tag": "v0.9.0",
+    "commit_sha": "dbcf10a560f4d33c9fe4012b1ee2772504aee147"
+  },
+  "checkpoint": {
+    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+    "revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+    "file": "model.safetensors",
+    "file_sha256": "e1ce98fbbe92b6110f5ce54a6e3dcc80d045f0b85409c63fae2358eb36e00641"
+  },
+  "evaluation": {
+    "device": "cuda",
+    "precision": "fp32",
+    "seed": 0,
+    "batch_size_requested": 16
+  },
+  "expected_condition_count": 6,
+  "completed_condition_count": 6,
+  "runs": [
+    {
+      "run_id": "067ea9135fccb588",
+      "status": "completed",
+      "condition": {
+        "model_key": "openvlclip_clipstral",
+        "dataset_key": "cifar10",
+        "language": "en",
+        "protocol": "p0",
+        "retrieval_variant": null,
+        "precision": "fp32",
+        "device": "cuda",
+        "image_count": 10000,
+        "text_count": 180
+      },
+      "configuration_hash": "067ea9135fccb588c3c4aa9d8442f61ff3fcf4b5a7c0fb6ef667bdc0ffcc41f6",
+      "source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+      "working_tree_dirty": false,
+      "raw_result_path": "raw/067ea9135fccb588.json",
+      "started_at_utc": "2026-12-01T13:42:20Z",
+      "finished_at_utc": "2026-12-01T13:51:22Z",
+      "reason_if_not_success": null
+    },
+    {
+      "run_id": "1810d144bb5de162",
+      "status": "completed",
+      "condition": {
+        "model_key": "openvlclip_clipstral",
+        "dataset_key": "crossmodal3600",
+        "language": "en",
+        "protocol": "p2",
+        "retrieval_variant": "official_first_caption",
+        "precision": "fp32",
+        "device": "cuda",
+        "image_count": 3600,
+        "text_count": 3600
+      },
+      "configuration_hash": "1810d144bb5de162ae32c61c9f97a8ff05304ad05f6d9a4f237cfa392c69620c",
+      "source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+      "working_tree_dirty": false,
+      "raw_result_path": "raw/1810d144bb5de162.json",
+      "started_at_utc": "2026-12-01T14:18:10Z",
+      "finished_at_utc": "2026-12-01T14:21:30Z",
+      "reason_if_not_success": null
+    },
+    {
+      "run_id": "1b44ad1443615d55",
+      "status": "completed",
+      "condition": {
+        "model_key": "openvlclip_clipstral",
+        "dataset_key": "cifar10",
+        "language": "en",
+        "protocol": "p1",
+        "retrieval_variant": null,
+        "precision": "fp32",
+        "device": "cuda",
+        "image_count": 10000,
+        "text_count": 10
+      },
+      "configuration_hash": "1b44ad1443615d553588b7c38f3c9e7863bd617504d95383390a55744cdbd336",
+      "source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+      "working_tree_dirty": false,
+      "raw_result_path": "raw/1b44ad1443615d55.json",
+      "started_at_utc": "2026-12-01T13:51:27Z",
+      "finished_at_utc": "2026-12-01T14:00:17Z",
+      "reason_if_not_success": null
+    },
+    {
+      "run_id": "376fe601cd9d72e7",
+      "status": "completed",
+      "condition": {
+        "model_key": "openvlclip_clipstral",
+        "dataset_key": "cifar100",
+        "language": "en",
+        "protocol": "p1",
+        "retrieval_variant": null,
+        "precision": "fp32",
+        "device": "cuda",
+        "image_count": 10000,
+        "text_count": 100
+      },
+      "configuration_hash": "376fe601cd9d72e71e714fb6bdffadcf7ff7b1e136bb5a93d1cf33dcf192d6c5",
+      "source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+      "working_tree_dirty": false,
+      "raw_result_path": "raw/376fe601cd9d72e7.json",
+      "started_at_utc": "2026-12-01T14:09:17Z",
+      "finished_at_utc": "2026-12-01T14:18:06Z",
+      "reason_if_not_success": null
+    },
+    {
+      "run_id": "882096d352e9c23a",
+      "status": "completed",
+      "condition": {
+        "model_key": "openvlclip_clipstral",
+        "dataset_key": "cifar100",
+        "language": "en",
+        "protocol": "p0",
+        "retrieval_variant": null,
+        "precision": "fp32",
+        "device": "cuda",
+        "image_count": 10000,
+        "text_count": 1800
+      },
+      "configuration_hash": "882096d352e9c23a433a769d644dd5c23877675a42abf653aaa86444674ac412",
+      "source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+      "working_tree_dirty": false,
+      "raw_result_path": "raw/882096d352e9c23a.json",
+      "started_at_utc": "2026-12-01T14:00:22Z",
+      "finished_at_utc": "2026-12-01T14:09:13Z",
+      "reason_if_not_success": null
+    },
+    {
+      "run_id": "99432b3d146b8a38",
+      "status": "completed",
+      "condition": {
+        "model_key": "openvlclip_clipstral",
+        "dataset_key": "crossmodal3600",
+        "language": "ja",
+        "protocol": "p2",
+        "retrieval_variant": "official_first_caption",
+        "precision": "fp32",
+        "device": "cuda",
+        "image_count": 3600,
+        "text_count": 3600
+      },
+      "configuration_hash": "99432b3d146b8a385a9d17a914437ce5f70250237ef1825e8a1490fc29e92e52",
+      "source_commit_sha": "94ab53e70fc77ef426f83c9634215232583d9eac",
+      "working_tree_dirty": false,
+      "raw_result_path": "raw/99432b3d146b8a38.json",
+      "started_at_utc": "2026-12-01T14:21:34Z",
+      "finished_at_utc": "2026-12-01T14:24:57Z",
+      "reason_if_not_success": null
+    }
+  ]
+}
