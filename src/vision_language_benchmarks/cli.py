@@ -64,7 +64,7 @@ SUITES: dict[str, dict[str, Any]] = {
 
 
 def _write_json(value: Any) -> None:
-    print(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2))
+    print(json.dumps(value, ensure_ascii=True, allow_nan=False, indent=2))
 
 
 def _progress(message: str) -> None:
