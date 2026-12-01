@@ -12,6 +12,7 @@ from vision_language_benchmarks.dinotxt_provenance import (
 )
 
 OPENVLCLIP_V07_SOURCE_REVISION = "81c8e1df9cb02d6b9f13c4ebda9ac605a54b62eb"
+OPENVLCLIP_V09_SOURCE_REVISION = "dbcf10a560f4d33c9fe4012b1ee2772504aee147"
 
 ProtocolName = Literal["p0", "p1", "p2"]
 RetrievalVariant = Literal["all_captions", "official_first_caption"]
@@ -298,6 +299,34 @@ MODELS: dict[str, ModelSpec] = {
             "retrieval is exploratory."
         ),
         global_embedding_dimension=2048,
+        experimental_languages=("ja",),
+        weight_license_status="verified",
+    ),
+    "openvlclip_clipstral": ModelSpec(
+        key="openvlclip_clipstral",
+        name="OpenVLCLIP Mistral Multimodal Embed 1B (Clipstral)",
+        adapter="openvlclip_v09",
+        model_id="mistralai/Mistral-Multimodal-Embed-1B",
+        checkpoint_revision="4d0e936674cff0439f1727058fcf98fc15066090",
+        pretrained_tag="official",
+        license="Apache-2.0",
+        languages=("en", "ja"),
+        supported_tasks=("classification", "retrieval"),
+        dependency_extra="openvlclip09",
+        architecture="Mistral Multimodal Embed 1B dual encoder (Clipstral)",
+        hf_repository="mistralai/Mistral-Multimodal-Embed-1B",
+        repository_revision=OPENVLCLIP_V09_SOURCE_REVISION,
+        tokenizer_repository="mistralai/Mistral-Multimodal-Embed-1B",
+        tokenizer_revision="4d0e936674cff0439f1727058fcf98fc15066090",
+        tokenizer_license="Apache-2.0",
+        compatibility_note=(
+            "Uses OpenVLCLIP v0.9.0's official Clipstral API, keep-ratio image "
+            "preprocessing, and model-owned encode_texts() tokenization. Native "
+            "embeddings are 1024D; Japanese results are exploratory."
+        ),
+        checkpoint_filename="model.safetensors",
+        checkpoint_size_bytes=2_483_290_508,
+        global_embedding_dimension=1024,
         experimental_languages=("ja",),
         weight_license_status="verified",
     ),

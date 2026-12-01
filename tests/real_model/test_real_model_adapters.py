@@ -32,6 +32,7 @@ MODEL_KEYS = (
     "siglip2_base_224",
     "openclip_multilingual_b32",
     "rinna_ja_clip_b16",
+    "openvlclip_clipstral",
 )
 
 TEXT_EXAMPLES = {
@@ -49,17 +50,40 @@ TEXT_EXAMPLES = {
 def _run_inference(adapter: Any, languages: tuple[str, ...]) -> dict[str, Any]:
     image_values = np.arange(224 * 224 * 3, dtype=np.uint8).reshape(224, 224, 3)
     image = Image.fromarray(image_values).convert("RGB")
-    image_batch = adapter.preprocess_images([image])
+    clipstral = adapter.spec.key == "openvlclip_clipstral"
+    images = [image]
+    if clipstral:
+        images.append(image.resize((336, 224)))
+    image_batch = adapter.preprocess_images(images)
     try:
         image_features = adapter.encode_images(image_batch)
     finally:
         del image_batch
 
-    assert image_features.shape[0] == 1
+    assert image_features.shape[0] == len(images)
     assert image_features.shape[1] > 0
+    if clipstral:
+        assert image_features.shape[1] == 1024
     assert np.isfinite(image_features).all()
     normalized_image_features = normalize_features(image_features, "smoke image features")
     assert np.allclose(np.linalg.norm(normalized_image_features, axis=1), 1.0)
+    if clipstral:
+        for index, single_image in enumerate(images):
+            single_batch = adapter.preprocess_images([single_image])
+            try:
+                single_features = adapter.encode_images(single_batch)
+            finally:
+                del single_batch
+            normalized_single = normalize_features(
+                single_features,
+                "single Clipstral image features",
+            )
+            assert np.allclose(
+                normalized_image_features[index],
+                normalized_single[0],
+                rtol=1e-4,
+                atol=1e-4,
+            )
 
     language_results: dict[str, Any] = {}
     for language in languages:
@@ -81,8 +105,30 @@ def _run_inference(adapter: Any, languages: tuple[str, ...]) -> dict[str, Any]:
             f"smoke {language} text features",
         )
         assert np.allclose(np.linalg.norm(normalized_text_features, axis=1), 1.0)
+        if clipstral:
+            for index, text in enumerate(TEXT_EXAMPLES[language]):
+                single_text_batch = adapter.preprocess_texts(
+                    [text],
+                    "retrieval",
+                    language,
+                )
+                single_text_features = adapter.encode_texts(
+                    single_text_batch,
+                    "retrieval",
+                    language,
+                )
+                normalized_single_text = normalize_features(
+                    single_text_features,
+                    "single Clipstral text features",
+                )
+                assert np.allclose(
+                    normalized_text_features[index],
+                    normalized_single_text[0],
+                    rtol=1e-4,
+                    atol=1e-4,
+                )
         cosine_similarities = normalized_image_features @ normalized_text_features.T
-        assert cosine_similarities.shape == (1, len(TEXT_EXAMPLES[language]))
+        assert cosine_similarities.shape == (len(images), len(TEXT_EXAMPLES[language]))
         assert np.isfinite(cosine_similarities).all()
         assert np.all(np.abs(cosine_similarities) <= 1.0 + 1e-5)
         language_results[language] = {
@@ -160,6 +206,10 @@ def test_pretrained_adapter_cuda_smoke(model_key: str) -> None:
                 "tokenizer_repository",
                 "tokenizer_revision",
                 "tokenizer_license",
+                "model_library_source_revision",
+                "transformers_version",
+                "global_embedding_dimension",
+                "preprocessing_identity",
             )
             if key in adapter_metadata
         }
