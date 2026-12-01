@@ -75,11 +75,14 @@ def _configuration(result: Result) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def _embedding_results(results: list[Result]) -> list[Result]:
+def embedding_dimension_results(results: list[Result]) -> list[Result]:
     return [
         result
         for result in results
         if _metadata(result).get("embedding_dimension") is not None
+        and _configuration(result).get("model_key") == EMBEDDINGGEMMA_MODEL_KEY
+        and _configuration(result).get("dataset_key")
+        in {"cifar10", "cifar100", "crossmodal3600"}
     ]
 
 
@@ -135,7 +138,7 @@ def build_embedding_dimension_audit(
     publication_states: dict[str, str],
     frozen_source_commit_sha: str,
 ) -> dict[str, Any]:
-    dimension_results = _embedding_results(results)
+    dimension_results = embedding_dimension_results(results)
     if len(dimension_results) != 24:
         raise DataIntegrityError(
             "The EmbeddingGemma MRL audit requires all 24 primary dimension runs."
@@ -408,7 +411,7 @@ def build_embedding_dimension_baseline_comparison(
         for language in ("en", "ja")
     }
     current_768: dict[tuple[str, str, str, str, str, str], Result] = {}
-    for result in _embedding_results(dimension_results):
+    for result in embedding_dimension_results(dimension_results):
         if _metadata(result).get("embedding_dimension") != NATIVE_EMBEDDING_DIMENSION:
             continue
         key = _baseline_condition_key(result)
@@ -714,7 +717,7 @@ def build_embedding_dimension_baseline_comparison(
 
 
 def _summary_rows(results: list[Result]) -> list[dict[str, Any]]:
-    dimension_results = _embedding_results(results)
+    dimension_results = embedding_dimension_results(results)
     baselines: dict[tuple[str, str, str, str, str, str], dict[str, Any]] = {}
     for result in dimension_results:
         metadata = _metadata(result)
