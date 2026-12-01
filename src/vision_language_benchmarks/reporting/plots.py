@@ -14,6 +14,7 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from vision_language_benchmarks.embedding_dimensions import EMBEDDINGGEMMA_MODEL_KEY
+from vision_language_benchmarks.errors import DataIntegrityError
 from vision_language_benchmarks.registry import get_dataset, get_model
 from vision_language_benchmarks.reporting.comparison import paired_language_results
 from vision_language_benchmarks.reporting.retrieval_variant import (
@@ -342,6 +343,102 @@ def _retrieval_plots(
     return files
 
 
+def _vidore_v3_ndcg_plots(
+    results: list[Result],
+    output_dir: Path,
+) -> dict[str, Path]:
+    grouped: dict[tuple[str, str, str, str], list[Result]] = defaultdict(list)
+    for result in results:
+        if (
+            result.get("status") != "completed"
+            or not str(result.get("dataset", "")).startswith("vidore_v3_")
+            or result.get("language") != "en"
+            or not isinstance(result.get("metrics", {}).get("ndcg_at_10"), (int, float))
+        ):
+            continue
+        configuration = _configuration(result)
+        metadata = _metadata(result)
+        key = (
+            str(configuration.get("protocol", "")),
+            str(metadata.get("precision", "")),
+            str(configuration.get("seed", "")),
+            str(metadata.get("source_commit_sha", "")),
+        )
+        grouped[key].append(result)
+
+    files: dict[str, Path] = {}
+    model_order = (
+        "openvlclip_granite_vision_r2_maxsim",
+        "openvlclip_granite_vision_r2",
+        "embeddinggemma2",
+        "openvlclip_clipstral",
+    )
+    for (protocol, precision, seed, source_sha), group in sorted(grouped.items()):
+        datasets = sorted({str(result["dataset"]) for result in group})
+        models = [
+            model_key
+            for model_key in model_order
+            if any(_configuration(result).get("model_key") == model_key for result in group)
+        ]
+        if not datasets or not models:
+            continue
+        values: dict[tuple[str, str], float] = {}
+        for result in group:
+            dataset_key = str(result["dataset"])
+            model_key = str(_configuration(result).get("model_key", ""))
+            key = (dataset_key, model_key)
+            if key in values:
+                raise DataIntegrityError(
+                    f"Duplicate ViDoRe result for {dataset_key!r} and {model_key!r}."
+                )
+            values[key] = float(result["metrics"]["ndcg_at_10"])
+
+        figure, axis = plt.subplots(figsize=(max(11, 1.5 * len(datasets) + 5), 6))
+        positions = np.arange(len(datasets))
+        bar_width = 0.8 / len(models)
+        palette = plt.get_cmap("tab10")
+        for model_index, model_key in enumerate(models):
+            offsets = positions + (
+                model_index - (len(models) - 1) / 2
+            ) * bar_width
+            model_values = [
+                values.get((dataset_key, model_key), float("nan"))
+                for dataset_key in datasets
+            ]
+            label = next(
+                _model_label(result)
+                for result in group
+                if _configuration(result).get("model_key") == model_key
+            )
+            axis.bar(
+                offsets,
+                np.asarray(model_values) * 100,
+                width=bar_width,
+                label=label,
+                color=palette(model_index),
+            )
+
+        labels = []
+        for dataset_key in datasets:
+            label = _dataset_label(next(item for item in group if item["dataset"] == dataset_key))
+            labels.append(label.replace("ViDoRe v3 — ", ""))
+        axis.set_xticks(positions, labels=labels, rotation=20, ha="right")
+        axis.set_ylim(0, 100)
+        axis.set_ylabel("nDCG@10 (%)")
+        axis.set_title(
+            f"ViDoRe v3 English query-to-page retrieval · "
+            f"{protocol.upper()} / {precision.upper()}"
+        )
+        axis.grid(axis="y", alpha=0.25)
+        axis.legend(loc="best")
+        figure.tight_layout()
+        stem = f"vidore_v3_ndcg_at_10_{protocol}_{precision}_seed_{seed}"
+        if len(grouped) > 1:
+            stem += f"_{source_sha[:8] or 'unknown'}"
+        files.update(_save_figure(figure, output_dir, stem))
+    return files
+
+
 def _language_comparison_plots(results: list[Result], output_dir: Path) -> dict[str, Path]:
     grouped: dict[tuple[str, str, str, str], list[tuple[Result, Result]]] = defaultdict(list)
     for english, japanese in paired_language_results(results):
@@ -665,6 +762,7 @@ def write_plots(results: list[Result], output_dir: Path) -> dict[str, Path]:
     files: dict[str, Path] = {}
     files.update(_classification_plots(results, output_dir))
     files.update(_retrieval_plots(results, output_dir))
+    files.update(_vidore_v3_ndcg_plots(results, output_dir))
     files.update(_language_comparison_plots(results, output_dir))
     files.update(_throughput_plots(results, output_dir))
     files.update(_embedding_dimension_plots(results, output_dir))

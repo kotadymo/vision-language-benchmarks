@@ -34,6 +34,7 @@ from vision_language_benchmarks.errors import (
 from vision_language_benchmarks.evaluation.engine import (
     evaluate_classification,
     evaluate_retrieval,
+    evaluate_vidore_v3_retrieval,
 )
 from vision_language_benchmarks.evaluation.manifest import RunManifest
 from vision_language_benchmarks.hardware import doctor_report
@@ -190,7 +191,7 @@ def _make_result(
         if dataset.task == "classification"
         else retrieval_prompt_name(model.key)
     )
-    input_policy = model_input_policy(model.key, dataset.task, protocol)
+    input_policy = model_input_policy(model.key, dataset.task, protocol, dataset.key)
     preprocessing_config = adapter_metadata.get("preprocessing_config")
     if not isinstance(preprocessing_config, dict):
         preprocessing_config = {
@@ -212,6 +213,10 @@ def _make_result(
         "batch_size_requested": batch_size,
         "seed": seed,
         "dataset_checksum": record.get("dataset_checksum"),
+        "dataset_repository": record.get("repository"),
+        "dataset_source_file_checksums": record.get("dataset_source_file_checksums"),
+        "dataset_corpus_files_sha256": record.get("corpus_files_sha256"),
+        "dataset_annotation_files_sha256": record.get("annotation_files_sha256"),
         "data_terms_confirmed": data_terms_confirmed,
     }
     if input_policy is not None:
@@ -255,6 +260,10 @@ def _make_result(
             "global_embedding_dimension",
             model.global_embedding_dimension,
         ),
+        "token_embedding_dimension": adapter_metadata.get("token_embedding_dimension"),
+        "embedding_representation": adapter_metadata.get("embedding_representation"),
+        "retrieval_head": adapter_metadata.get("retrieval_head"),
+        "embedding_strategy": adapter_metadata.get("embedding_strategy"),
         "experimental_languages": list(model.experimental_languages),
         "expected_checkpoint_components": [
             asdict(component) for component in model.expected_checkpoint_components
@@ -262,6 +271,10 @@ def _make_result(
         "checkpoint_components": adapter_metadata.get("checkpoint_components"),
         "model_library": adapter_metadata.get("model_library"),
         "model_library_version": adapter_metadata.get("model_library_version"),
+        "model_library_source_revision": adapter_metadata.get(
+            "model_library_source_revision",
+            model.repository_revision,
+        ),
         "model_compatibility_note": model.compatibility_note,
         "checkpoint_sha256": adapter_metadata.get("checkpoint_sha256"),
         "checkpoint_files": adapter_metadata.get("checkpoint_files"),
@@ -289,6 +302,10 @@ def _make_result(
         "dataset_revision": record.get("version"),
         "dataset_split": dataset.split,
         "dataset_checksum": record.get("dataset_checksum"),
+        "dataset_repository": record.get("repository"),
+        "dataset_source_file_checksums": record.get("dataset_source_file_checksums"),
+        "dataset_corpus_files_sha256": record.get("corpus_files_sha256"),
+        "dataset_annotation_files_sha256": record.get("annotation_files_sha256"),
         "dataset_license": dataset.license,
         "dataset_license_status": dataset.license_status,
         "dataset_terms_confirmed": data_terms_confirmed,
@@ -347,6 +364,15 @@ def _make_result(
         "text_id_order_hash": evaluation.get("text_id_order_hash"),
         "text_id_scheme": evaluation.get("text_id_scheme"),
         "positive_pair_count": evaluation.get("positive_pair_count"),
+        "qrel_row_count": evaluation.get("qrel_row_count"),
+        "filtered_non_english_qrel_count": evaluation.get(
+            "filtered_non_english_qrel_count"
+        ),
+        "retrieval_direction": evaluation.get("retrieval_direction"),
+        "retrieval_metric": evaluation.get("retrieval_metric"),
+        "retrieval_scoring_method": evaluation.get("retrieval_scoring_method"),
+        "maxsim_query_batch_size": evaluation.get("maxsim_query_batch_size"),
+        "maxsim_document_batch_size": evaluation.get("maxsim_document_batch_size"),
         "device": actual_device,
         "requested_device": requested_device,
         **hardware,
@@ -503,6 +529,7 @@ def _write_skipped_or_blocked(
         model_key,
         get_dataset(dataset_key).task,
         protocol,
+        dataset_key,
     )
     if input_policy is not None:
         configuration["model_input_policy"] = input_policy
@@ -736,6 +763,8 @@ def run_benchmark(
         raise ValueError("Strict reproducibility does not allow CPU fallback.")
     if protocol == "p2" and dataset.task != "retrieval":
         raise ValueError("P2 is reserved for paired-language retrieval datasets.")
+    if dataset.key.startswith("vidore_v3_") and protocol != "p2":
+        raise ValueError("ViDoRe v3 document retrieval requires the P2 protocol.")
     if dataset.key == "crossmodal3600" and protocol != "p2":
         raise ValueError("XM3600 retrieval variants are an additional dimension of P2.")
     normalized_language = canonical_language(language)
@@ -990,7 +1019,7 @@ def run_benchmark(
         "source_commit_sha": source_sha,
         "uv_lock_sha256": lock_sha,
     }
-    input_policy = model_input_policy(model.key, dataset.task, protocol)
+    input_policy = model_input_policy(model.key, dataset.task, protocol, dataset.key)
     if input_policy is not None:
         configuration["model_input_policy"] = input_policy
     if resolved_embedding_dimension is not None:
@@ -1056,6 +1085,14 @@ def run_benchmark(
                 adapter,
                 dataset.key,
                 protocol,
+                normalized_language,
+                batch_size,
+                progress=progress,
+            )
+        elif dataset.key.startswith("vidore_v3_"):
+            evaluation = evaluate_vidore_v3_retrieval(
+                adapter,
+                dataset.key,
                 normalized_language,
                 batch_size,
                 progress=progress,

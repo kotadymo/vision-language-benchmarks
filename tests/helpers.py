@@ -26,6 +26,8 @@ def make_result(
     image_id_order_hash: str = "a" * 64,
     retrieval_variant: RetrievalVariant | None = None,
     embedding_dimension: int | None = None,
+    model_metadata_overrides: dict[str, Any] | None = None,
+    evaluation_metadata_overrides: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     model = get_model(model_key)
     dataset = get_dataset(dataset_key)
@@ -124,6 +126,39 @@ def make_result(
                 "text_content_sha256": "c" * 64,
             }
         )
+    if evaluation_metadata_overrides is not None:
+        evaluation_metadata.update(evaluation_metadata_overrides)
+    model_metadata = {
+        "adapter_name": (
+            "openclip_gemma" if embedding_dimension is not None else model.adapter
+        ),
+        "implementation_version": (
+            "0.4.0" if embedding_dimension is not None else "test"
+        ),
+        "checkpoint_sha256": "1" * 64,
+        "checkpoint_files": [],
+        "embedding_dimension_strategy": None,
+        "native_embedding_dimension": None,
+        "embedding_generation_mode": None,
+        "preprocessing_config": {
+            "embedding_dimension_strategy": (
+                EMBEDDING_DIMENSION_STRATEGY if embedding_dimension is not None else None
+            ),
+            "native_embedding_dimension": (
+                NATIVE_EMBEDDING_DIMENSION if embedding_dimension is not None else None
+            ),
+            "embedding_generation_mode": (
+                "native_truncate_dim" if embedding_dimension is not None else None
+            ),
+        },
+        "parameter_count": 123_456_789,
+        "model_download_seconds": 1.0,
+        "tokenizer_repository": model.tokenizer_repository or f"open_clip:{model.model_id}",
+        "tokenizer_revision": model.tokenizer_revision,
+        "tokenizer_license": model.tokenizer_license,
+    }
+    if model_metadata_overrides is not None:
+        model_metadata.update(model_metadata_overrides)
     return _make_result(
         model_key=model_key,
         dataset_key=dataset_key,
@@ -152,39 +187,7 @@ def make_result(
         data_terms_confirmed=selected_terms_confirmation,
         retrieval_variant=retrieval_variant,
         dataset_record=dataset_record,
-        model_metadata={
-            "adapter_name": (
-                "openclip_gemma" if embedding_dimension is not None else model.adapter
-            ),
-            "implementation_version": (
-                "0.4.0" if embedding_dimension is not None else "test"
-            ),
-            "checkpoint_sha256": "1" * 64,
-            "checkpoint_files": [],
-            "embedding_dimension_strategy": None,
-            "native_embedding_dimension": None,
-            "embedding_generation_mode": None,
-            "preprocessing_config": {
-                "embedding_dimension_strategy": (
-                    EMBEDDING_DIMENSION_STRATEGY
-                    if embedding_dimension is not None
-                    else None
-                ),
-                "native_embedding_dimension": (
-                    NATIVE_EMBEDDING_DIMENSION
-                    if embedding_dimension is not None
-                    else None
-                ),
-                "embedding_generation_mode": (
-                    "native_truncate_dim" if embedding_dimension is not None else None
-                ),
-            },
-            "parameter_count": 123_456_789,
-            "model_download_seconds": 1.0,
-            "tokenizer_repository": model.tokenizer_repository or f"open_clip:{model.model_id}",
-            "tokenizer_revision": model.tokenizer_revision,
-            "tokenizer_license": model.tokenizer_license,
-        },
+        model_metadata=model_metadata,
         evaluation_metadata=evaluation_metadata,
         metrics=metrics,
         timings={

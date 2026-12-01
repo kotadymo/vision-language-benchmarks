@@ -4,8 +4,18 @@ import json
 
 from tests.helpers import make_result
 from vision_language_benchmarks.atomic import atomic_write_json
-from vision_language_benchmarks.cli import main
+from vision_language_benchmarks.cli import _write_json, main
 from vision_language_benchmarks.errors import DataIntegrityError
+
+
+def test_json_output_is_ascii_safe_for_legacy_consoles(capsys) -> None:
+    value = {"dataset": "ViDoRe v3 — 日本語"}
+
+    _write_json(value)
+
+    output = capsys.readouterr().out
+    assert output.isascii()
+    assert json.loads(output) == value
 
 
 def test_dry_run_displays_pinned_model_size_and_verified_access_without_downloads(

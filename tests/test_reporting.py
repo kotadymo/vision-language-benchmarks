@@ -699,6 +699,43 @@ def test_result_schema_rejects_inconsistent_official_retrieval_metadata() -> Non
         validate_result(result)
 
 
+def test_result_builder_preserves_vidore_and_multivector_metadata() -> None:
+    result = make_result(
+        model_key="openvlclip_granite_vision_r2_maxsim",
+        dataset_key="vidore_v3_hr",
+        protocol="p2",
+        run_id="vidore-maxsim-metadata",
+        model_metadata_overrides={
+            "token_embedding_dimension": 128,
+            "embedding_representation": "multi_vector_maxsim",
+            "retrieval_head": "maxsim",
+        },
+        evaluation_metadata_overrides={
+            "positive_pair_count": 1_731,
+            "qrel_row_count": 1_731,
+            "filtered_non_english_qrel_count": 8_655,
+            "retrieval_direction": "English text query to document-page image",
+            "retrieval_metric": "macro nDCG@10 with graded qrels",
+            "retrieval_scoring_method": "official_maxsim",
+            "maxsim_query_batch_size": 8,
+            "maxsim_document_batch_size": 32,
+        },
+    )
+    metadata = result["benchmark_metadata"]
+
+    assert metadata["token_embedding_dimension"] == 128
+    assert metadata["embedding_representation"] == "multi_vector_maxsim"
+    assert metadata["retrieval_head"] == "maxsim"
+    assert metadata["positive_pair_count"] == 1_731
+    assert metadata["qrel_row_count"] == 1_731
+    assert metadata["filtered_non_english_qrel_count"] == 8_655
+    assert metadata["retrieval_direction"] == "English text query to document-page image"
+    assert metadata["retrieval_metric"] == "macro nDCG@10 with graded qrels"
+    assert metadata["retrieval_scoring_method"] == "official_maxsim"
+    assert metadata["maxsim_query_batch_size"] == 8
+    assert metadata["maxsim_document_batch_size"] == 32
+
+
 def test_report_generator_does_not_create_empty_chart_placeholders(tmp_path) -> None:
     input_dir = tmp_path / "raw"
     input_dir.mkdir()
@@ -709,6 +746,47 @@ def test_report_generator_does_not_create_empty_chart_placeholders(tmp_path) -> 
 
     assert not any(key.endswith("_png") or key.endswith("_svg") for key in files)
     assert not (tmp_path / "reports" / "plots").exists()
+
+
+def test_vidore_report_includes_ndcg_and_comparison_plot(tmp_path) -> None:
+    result = make_result(
+        model_key="openvlclip_granite_vision_r2_maxsim",
+        dataset_key="vidore_v3_hr",
+        protocol="p2",
+        run_id="vidore-hr-maxsim",
+    )
+    metadata = result["benchmark_metadata"]
+    image_count = metadata["image_count"]
+    text_count = metadata["text_count"]
+    result["metrics"] = {"ndcg_at_10": 0.625}
+    metadata.update(
+        {
+            "candidate_counts": {"images": image_count, "texts": text_count},
+            "image_ids": [f"page-{index}" for index in range(image_count)],
+            "text_ids": [f"query-{index}" for index in range(text_count)],
+            "positive_pair_count": 1,
+            "qrel_row_count": 1,
+            "dataset_source_file_checksums": {
+                "english-corpus/test": "a" * 64,
+                "english-queries/test": "b" * 64,
+                "english-qrels/test": "c" * 64,
+            },
+            "token_embedding_dimension": 128,
+        }
+    )
+    input_dir = tmp_path / "raw"
+    input_dir.mkdir()
+    atomic_write_json(input_dir / "vidore-hr-maxsim.json", result)
+
+    files = generate_reports(input_dir, tmp_path / "reports")
+
+    with files["summary_csv"].open(encoding="utf-8", newline="") as stream:
+        summary = list(csv.DictReader(stream))
+    report = files["report_markdown"].read_text(encoding="utf-8")
+    assert summary[0]["ndcg_at_10_fraction"] == "0.625"
+    assert "nDCG@10" in report
+    assert "text query → page image" in report
+    assert any("vidore_v3_ndcg_at_10_p2_fp32_seed_0" in path.name for path in files.values())
 
 
 def test_publishable_report_excludes_superseded_results_and_labels_active_runs(

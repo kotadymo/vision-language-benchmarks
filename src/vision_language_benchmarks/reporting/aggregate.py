@@ -48,6 +48,10 @@ SUMMARY_FIELDS = (
     "model_key",
     "embedding_dimension",
     "global_embedding_dimension",
+    "token_embedding_dimension",
+    "embedding_representation",
+    "retrieval_head",
+    "embedding_strategy",
     "model",
     "model_checkpoint_filename",
     "model_checkpoint_size_bytes",
@@ -60,6 +64,7 @@ SUMMARY_FIELDS = (
     "experimental_languages",
     "model_library",
     "model_library_version",
+    "model_library_source_revision",
     "tokenizer_license",
     "dataset_key",
     "dataset",
@@ -79,17 +84,25 @@ SUMMARY_FIELDS = (
     "batch_size_actual",
     "image_batch_size_actual",
     "text_batch_size_actual",
+    "maxsim_query_batch_size",
+    "maxsim_document_batch_size",
     "oom_retry_count",
     "dataset_checksum",
     "dataset_license_status",
     "dataset_terms_confirmed",
     "prompt_name",
+    "retrieval_direction",
+    "retrieval_metric",
+    "retrieval_scoring_method",
+    "qrel_row_count",
+    "filtered_non_english_qrel_count",
     "acc1_fraction",
     "acc1_correct_count",
     "acc1_total_count",
     "acc5_fraction",
     "acc5_correct_count",
     "acc5_total_count",
+    "ndcg_at_10_fraction",
     "image_retrieval_recall@1_fraction",
     "image_retrieval_recall@1_hits",
     "image_retrieval_recall@1_queries",
@@ -379,6 +392,10 @@ def summary_rows(
                 configuration.get("embedding_dimension"),
             ),
             "global_embedding_dimension": metadata.get("global_embedding_dimension"),
+            "token_embedding_dimension": metadata.get("token_embedding_dimension"),
+            "embedding_representation": metadata.get("embedding_representation"),
+            "retrieval_head": metadata.get("retrieval_head"),
+            "embedding_strategy": metadata.get("embedding_strategy"),
             "model": _model_name(result),
             "model_checkpoint_filename": metadata.get("model_checkpoint_filename"),
             "model_checkpoint_size_bytes": metadata.get("model_checkpoint_size_bytes"),
@@ -393,6 +410,9 @@ def summary_rows(
             ),
             "model_library": metadata.get("model_library"),
             "model_library_version": metadata.get("model_library_version"),
+            "model_library_source_revision": metadata.get(
+                "model_library_source_revision"
+            ),
             "tokenizer_license": metadata.get("tokenizer_license"),
             "dataset_key": result["dataset"],
             "dataset": _dataset_name(result),
@@ -412,17 +432,27 @@ def summary_rows(
             "batch_size_actual": metadata.get("batch_size_actual"),
             "image_batch_size_actual": metadata.get("image_batch_size_actual"),
             "text_batch_size_actual": metadata.get("text_batch_size_actual"),
+            "maxsim_query_batch_size": metadata.get("maxsim_query_batch_size"),
+            "maxsim_document_batch_size": metadata.get("maxsim_document_batch_size"),
             "oom_retry_count": len(metadata.get("oom_history") or []),
             "dataset_checksum": metadata.get("dataset_checksum"),
             "dataset_license_status": metadata.get("dataset_license_status"),
             "dataset_terms_confirmed": metadata.get("dataset_terms_confirmed"),
             "prompt_name": metadata.get("prompt_name"),
+            "retrieval_direction": metadata.get("retrieval_direction"),
+            "retrieval_metric": metadata.get("retrieval_metric"),
+            "retrieval_scoring_method": metadata.get("retrieval_scoring_method"),
+            "qrel_row_count": metadata.get("qrel_row_count"),
+            "filtered_non_english_qrel_count": metadata.get(
+                "filtered_non_english_qrel_count"
+            ),
             "acc1_fraction": metrics.get("acc1"),
             "acc1_correct_count": exact_hit_count(result, "acc1", "image_count"),
             "acc1_total_count": metadata.get("image_count") if "acc1" in metrics else None,
             "acc5_fraction": metrics.get("acc5"),
             "acc5_correct_count": exact_hit_count(result, "acc5", "image_count"),
             "acc5_total_count": metadata.get("image_count") if "acc5" in metrics else None,
+            "ndcg_at_10_fraction": metrics.get("ndcg_at_10"),
             "throughput_images_per_sec": metadata.get("throughput_images_per_sec"),
             "throughput_texts_per_sec": metadata.get("throughput_texts_per_sec"),
             "inference_ms_median": metadata.get("inference_ms_median"),
@@ -617,9 +647,51 @@ def _raw_result_link(run_id: Any) -> str:
     return f"[{_markdown_cell(value)}](raw/{value}.json)"
 
 
+def _render_vidore_measurement_table(results: list[dict[str, Any]]) -> list[str]:
+    lines = [
+        "| Model | Representation | Pages | Queries | nDCG@10 | Pages/s | Queries/s | "
+        "Inference median (ms) | Peak allocated / reserved (GiB) | MaxSim scoring batch | "
+        "Raw result |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+    ]
+    for result in results:
+        metadata = result["benchmark_metadata"]
+        dimension = metadata.get("token_embedding_dimension")
+        representation = (
+            f"{dimension}D token MaxSim"
+            if isinstance(dimension, int)
+            else f"{_output_embedding_dimension(metadata)}D dense cosine"
+        )
+        query_batch_size = metadata.get("maxsim_query_batch_size")
+        document_batch_size = metadata.get("maxsim_document_batch_size")
+        maxsim_batch = (
+            f"{query_batch_size} × {document_batch_size}"
+            if isinstance(query_batch_size, int) and isinstance(document_batch_size, int)
+            else "—"
+        )
+        values = (
+            _model_name(result),
+            representation,
+            _sample_count(metadata.get("image_count")),
+            _sample_count(metadata.get("text_count")),
+            _percentage(result["metrics"], "ndcg_at_10"),
+            _rate(metadata.get("throughput_images_per_sec")),
+            _rate(metadata.get("throughput_texts_per_sec")),
+            _milliseconds(metadata.get("inference_ms_median")),
+            _peak_memory(metadata),
+            maxsim_batch,
+            _raw_result_link(metadata["run_id"]),
+        )
+        lines.append("| " + " | ".join(_markdown_cell(value) for value in values) + " |")
+    return lines
+
+
 def _render_measurement_table(results: list[dict[str, Any]]) -> list[str]:
     if not results:
         return []
+
+    if str(results[0]["dataset"]).startswith("vidore_v3_"):
+        return _render_vidore_measurement_table(results)
 
     task = results[0]["task"]
     if task == "classification":
@@ -824,6 +896,64 @@ def _render_task_language_section(
         return lines
     for protocol, precision, items in groups:
         lines.extend([f"### {protocol.upper()} · {precision.upper()}", ""])
+        lines.extend(_render_measurement_table(items))
+        lines.append("")
+    return lines
+
+
+def _render_vidore_v3_section(results: list[dict[str, Any]]) -> list[str]:
+    grouped: dict[
+        tuple[str, str, str, str, str],
+        list[dict[str, Any]],
+    ] = {}
+    for result in results:
+        if (
+            result["status"] != "completed"
+            or not str(result["dataset"]).startswith("vidore_v3_")
+        ):
+            continue
+        metadata = result["benchmark_metadata"]
+        configuration = _configuration(result)
+        key = (
+            str(result["dataset"]),
+            str(configuration.get("protocol", "")),
+            str(metadata.get("precision", "")),
+            str(configuration.get("seed", "")),
+            str(metadata.get("dataset_checksum", "")),
+        )
+        grouped.setdefault(key, []).append(result)
+    if not grouped:
+        return []
+
+    model_order = {
+        "openvlclip_granite_vision_r2_maxsim": 0,
+        "openvlclip_granite_vision_r2": 1,
+        "embeddinggemma2": 2,
+        "openvlclip_clipstral": 3,
+    }
+    lines = [
+        "## ViDoRe v3 English document retrieval",
+        "",
+        "nDCG@10 is macro-averaged over English queries using graded qrels. "
+        "Every comparison uses the same pinned corpus, query order, and candidate pages; "
+        "the retrieval direction is text query → page image.",
+        "",
+    ]
+    for (_, protocol, precision, seed, _), items in sorted(grouped.items()):
+        lines.extend(
+            [
+                f"### {_dataset_name(items[0])} · {protocol.upper()} · "
+                f"{precision.upper()} · seed {seed}",
+                "",
+            ]
+        )
+        items.sort(
+            key=lambda result: (
+                model_order.get(str(_configuration(result).get("model_key")), 99),
+                _model_name(result),
+                str(result["benchmark_metadata"]["run_id"]),
+            )
+        )
         lines.extend(_render_measurement_table(items))
         lines.append("")
     return lines
@@ -1197,6 +1327,7 @@ def render_report(
         )
     )
     lines.extend(_render_paired_language_section(completed))
+    lines.extend(_render_vidore_v3_section(completed))
     lines.extend(_render_performance_section(completed))
     if model_comparison_rows:
         lines.extend(render_model_comparison_section(model_comparison_rows))

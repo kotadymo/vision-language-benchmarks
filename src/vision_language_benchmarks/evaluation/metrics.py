@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
@@ -179,3 +179,76 @@ def retrieval_metrics(
         metrics[f"image_retrieval_recall@{k}"] = text_to_image[k]
         metrics[f"text_retrieval_recall@{k}"] = image_to_text[k]
     return metrics
+
+
+def ndcg_at_k(
+    scores: object,
+    query_ids: Sequence[str],
+    candidate_ids: Sequence[str],
+    qrels: Mapping[str, Mapping[str, int | float]],
+    k: int = 10,
+) -> dict[str, float]:
+    matrix = _finite_matrix(scores, "scores")
+    if (
+        isinstance(k, (bool, np.bool_))
+        or not isinstance(k, (int, np.integer))
+        or k < 1
+    ):
+        raise ValueError("k must be a positive integer.")
+    if matrix.shape != (len(query_ids), len(candidate_ids)):
+        raise ValueError(
+            "scores must contain one candidate score for every query-candidate pair."
+        )
+    if (
+        any(not isinstance(value, str) or not value for value in query_ids)
+        or len(set(query_ids)) != len(query_ids)
+    ):
+        raise ValueError("query_ids must be non-empty unique strings.")
+    if (
+        any(not isinstance(value, str) or not value for value in candidate_ids)
+        or len(set(candidate_ids)) != len(candidate_ids)
+    ):
+        raise ValueError("candidate_ids must be non-empty unique strings.")
+
+    candidate_indices = {candidate_id: index for index, candidate_id in enumerate(candidate_ids)}
+    effective_k = min(int(k), len(candidate_ids))
+    discounts = 1.0 / np.log2(np.arange(2, effective_k + 2, dtype=np.float64))
+    rankings = np.argsort(-matrix, axis=1, kind="stable")[:, :effective_k]
+    query_scores = []
+    for query_index, query_id in enumerate(query_ids):
+        judgments = qrels.get(query_id)
+        if not isinstance(judgments, Mapping) or not judgments:
+            raise ValueError(f"Query {query_id!r} has no relevance judgments.")
+        indexed_judgments: dict[int, float] = {}
+        for candidate_id, raw_relevance in judgments.items():
+            if candidate_id not in candidate_indices:
+                raise ValueError(
+                    f"Query {query_id!r} has a relevance judgment for unknown candidate "
+                    f"{candidate_id!r}."
+                )
+            if isinstance(raw_relevance, (bool, np.bool_)):
+                raise ValueError("Relevance judgments must be finite non-negative numbers.")
+            try:
+                relevance = float(raw_relevance)
+            except (TypeError, ValueError, OverflowError) as error:
+                raise ValueError(
+                    "Relevance judgments must be finite non-negative numbers."
+                ) from error
+            if not np.isfinite(relevance) or relevance < 0:
+                raise ValueError("Relevance judgments must be finite non-negative numbers.")
+            indexed_judgments[candidate_indices[candidate_id]] = relevance
+
+        ideal_relevances = sorted(indexed_judgments.values(), reverse=True)[:effective_k]
+        ideal_gains = np.exp2(ideal_relevances) - 1.0
+        ideal_dcg = float(np.sum(ideal_gains * discounts[: len(ideal_gains)]))
+        if ideal_dcg <= 0 or not np.isfinite(ideal_dcg):
+            raise ValueError(f"Query {query_id!r} has no positive relevance judgment.")
+
+        ranked_relevances = [
+            indexed_judgments.get(int(index), 0.0) for index in rankings[query_index]
+        ]
+        gains = np.exp2(ranked_relevances) - 1.0
+        dcg = float(np.sum(gains * discounts[: len(gains)]))
+        query_scores.append(dcg / ideal_dcg)
+
+    return {f"ndcg_at_{int(k)}": float(np.mean(query_scores))}

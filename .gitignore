@@ -247,3 +247,4 @@ models/
 *.pt
 *.pth
 *.part
+qiita/
