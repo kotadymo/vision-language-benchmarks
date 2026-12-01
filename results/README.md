@@ -1,5 +1,24 @@
 # Benchmark Results
 
+## OpenVLCLIP v0.9.0 Clipstral
+
+The [campaign report](openvlclip-v0.9.0-clipstral/report.md) contains six completed full-dataset
+CUDA FP32 measurements: CIFAR-10/100 P0/P1 and XM3600 `official_first_caption` retrieval in
+English and Japanese. All six use clean frozen benchmark source commit
+`94ab53e70fc77ef426f83c9634215232583d9eac`, OpenVLCLIP v0.9.0 source commit
+`dbcf10a560f4d33c9fe4012b1ee2772504aee147`, and Mistral checkpoint revision
+`4d0e936674cff0439f1727058fcf98fc15066090`. All runs record 1,024D embeddings, batch size 16,
+`working_tree_dirty: false`, and no OOM retries. The frozen `uv.lock` SHA-256 is
+`8eab5495014cf3bf42d0ece1760f5dc9b8ec092b858edf6e7b078d37a630c3ee`.
+
+The [matched comparison CSV](openvlclip-v0.9.0-clipstral/model-comparison.csv) pairs each
+Clipstral result with the active 768D `openclip-gemma==0.4.0` EmbeddingGemma 2 baseline by
+dataset checksum, split, protocol, language, precision, counts, and retrieval variant. Japanese
+XM3600 retrieval is exploratory. The [summary CSV](openvlclip-v0.9.0-clipstral/summary.csv),
+[raw JSON records](openvlclip-v0.9.0-clipstral/raw/), [run-status manifest](openvlclip-v0.9.0-clipstral/run-status.json),
+[lifecycle](openvlclip-v0.9.0-clipstral/validation/result-lifecycle.json), and PNG/SVG plots are
+published alongside the report.
+
 ## SigLIP 2 corrected-source validation based on OpenVLCLIP v0.7.0
 
 The separate [campaign report](openvlclip-v0.7.0-siglip2-corrected-source/report.md) contains
