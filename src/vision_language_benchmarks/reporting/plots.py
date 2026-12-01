@@ -606,6 +606,13 @@ def _embedding_dimension_plots(
     ]
     if not dimension_results:
         return {}
+    if len(
+        {
+            int(_metadata(result)["embedding_dimension"])
+            for result in dimension_results
+        }
+    ) < 2:
+        return {}
 
     files: dict[str, Path] = {}
     classification_groups: dict[tuple[str, str, str, str, str], list[Result]] = defaultdict(

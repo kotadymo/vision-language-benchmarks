@@ -789,6 +789,61 @@ def test_vidore_report_includes_ndcg_and_comparison_plot(tmp_path) -> None:
     assert any("vidore_v3_ndcg_at_10_p2_fp32_seed_0" in path.name for path in files.values())
 
 
+def test_vidore_embeddinggemma_run_does_not_trigger_mrl_suite_audit(tmp_path) -> None:
+    source_commit = "e" * 40
+    result = make_result(
+        model_key="embeddinggemma2",
+        dataset_key="vidore_v3_hr",
+        protocol="p2",
+        embedding_dimension=768,
+        run_id="vidore-hr-gemma",
+    )
+    result["metrics"] = {"ndcg_at_10": 0.625}
+    metadata = result["benchmark_metadata"]
+    image_count = metadata["image_count"]
+    text_count = metadata["text_count"]
+    metadata.update(
+        {
+            "candidate_counts": {"images": image_count, "texts": text_count},
+            "image_ids": [f"page-{index}" for index in range(image_count)],
+            "text_ids": [f"query-{index}" for index in range(text_count)],
+            "positive_pair_count": 1,
+            "qrel_row_count": 1,
+            "dataset_source_file_checksums": {
+                "english-corpus/test": "a" * 64,
+                "english-queries/test": "b" * 64,
+                "english-qrels/test": "c" * 64,
+            },
+        }
+    )
+    _mark_strict_clean_source(result, source_commit)
+
+    input_dir = tmp_path / "raw"
+    input_dir.mkdir()
+    atomic_write_json(input_dir / "vidore-hr-gemma.json", result)
+    output_dir = tmp_path / "reports"
+    lifecycle_path = output_dir / "validation" / "result-lifecycle.json"
+    atomic_write_json(
+        lifecycle_path,
+        build_result_lifecycle([result], source_commit),
+    )
+
+    files = generate_reports(
+        input_dir,
+        output_dir,
+        publishable=True,
+        lifecycle_path=lifecycle_path,
+        expected_source_commit_sha=source_commit,
+    )
+
+    report = files["report_markdown"].read_text(encoding="utf-8")
+    assert "nDCG@10" in report
+    assert "Matryoshka embedding dimensions" not in report
+    assert "embedding-dimension-audit.json" not in files
+    assert "embedding_dimension_summary_csv" not in files
+    assert "embedding_dimension_storage_png" not in files
+
+
 def test_publishable_report_excludes_superseded_results_and_labels_active_runs(
     tmp_path,
 ) -> None:

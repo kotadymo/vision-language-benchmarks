@@ -1,0 +1,1528 @@
+{
+  "schema_version": "1.0.0",
+  "result_file_count": 32,
+  "status_counts": {
+    "completed": 32
+  },
+  "source_commit_shas": [
+    "5e92afaf33f0eedf604a96744f5351cc1f5a7836"
+  ],
+  "datasets": [
+    {
+      "dataset_id": "vidore_v3_computer_science",
+      "name": "ViDoRe v3 — Computer Science",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "fb7fb69f81f7db62790f40494124b8ad22b424ab",
+      "checksum": "807835e74027b0c5011ff4728b291d77ef9faf1bcb48b9557941acb0336573fb",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "02be13732c05e58e",
+          "confirmed": false
+        },
+        {
+          "run_id": "8309d9051c768b3f",
+          "confirmed": false
+        },
+        {
+          "run_id": "d318c8b0f6d51e8e",
+          "confirmed": false
+        },
+        {
+          "run_id": "efb18aaada154563",
+          "confirmed": false
+        }
+      ],
+      "image_count": 1360,
+      "expected_text_counts_by_language": {
+        "en": 215
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "02be13732c05e58e",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1360,
+          "text_count": 215,
+          "candidate_counts": {
+            "images": 1360,
+            "texts": 215
+          },
+          "positive_pair_count": 1049,
+          "image_id_order_hash": "0d89e09ece48a5bfec62c0adce8262d9399dc3fc7dc94532a16905b40a10dcc8",
+          "text_id_order_hash": "6fce17ba05d7d8832fb28acf0f2571a8b876eddba3db28273dd3a26f0de89324",
+          "text_content_sha256": "304202af329835f875e6ddc3ca2e6c8c2f61a12f1aa59413a906d14d33c9c194",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "8309d9051c768b3f",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1360,
+          "text_count": 215,
+          "candidate_counts": {
+            "images": 1360,
+            "texts": 215
+          },
+          "positive_pair_count": 1049,
+          "image_id_order_hash": "0d89e09ece48a5bfec62c0adce8262d9399dc3fc7dc94532a16905b40a10dcc8",
+          "text_id_order_hash": "6fce17ba05d7d8832fb28acf0f2571a8b876eddba3db28273dd3a26f0de89324",
+          "text_content_sha256": "304202af329835f875e6ddc3ca2e6c8c2f61a12f1aa59413a906d14d33c9c194",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        },
+        {
+          "run_id": "d318c8b0f6d51e8e",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1360,
+          "text_count": 215,
+          "candidate_counts": {
+            "images": 1360,
+            "texts": 215
+          },
+          "positive_pair_count": 1049,
+          "image_id_order_hash": "0d89e09ece48a5bfec62c0adce8262d9399dc3fc7dc94532a16905b40a10dcc8",
+          "text_id_order_hash": "6fce17ba05d7d8832fb28acf0f2571a8b876eddba3db28273dd3a26f0de89324",
+          "text_content_sha256": "304202af329835f875e6ddc3ca2e6c8c2f61a12f1aa59413a906d14d33c9c194",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "efb18aaada154563",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1360,
+          "text_count": 215,
+          "candidate_counts": {
+            "images": 1360,
+            "texts": 215
+          },
+          "positive_pair_count": 1049,
+          "image_id_order_hash": "0d89e09ece48a5bfec62c0adce8262d9399dc3fc7dc94532a16905b40a10dcc8",
+          "text_id_order_hash": "6fce17ba05d7d8832fb28acf0f2571a8b876eddba3db28273dd3a26f0de89324",
+          "text_content_sha256": "304202af329835f875e6ddc3ca2e6c8c2f61a12f1aa59413a906d14d33c9c194",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_energy",
+      "name": "ViDoRe v3 — Energy",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "84fca99e5978604bae30f2436eacb6dbaa0532e9",
+      "checksum": "a273e07376c7bb86cdc1f45ef5ddd71c60955a434d49e69f38ac8ea09e6bd3ce",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "5a87704112cba4a3",
+          "confirmed": false
+        },
+        {
+          "run_id": "61bcd24745ed094c",
+          "confirmed": false
+        },
+        {
+          "run_id": "80909662625e16e7",
+          "confirmed": false
+        },
+        {
+          "run_id": "900f03cfd9220d9f",
+          "confirmed": false
+        }
+      ],
+      "image_count": 2225,
+      "expected_text_counts_by_language": {
+        "en": 308
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "5a87704112cba4a3",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2225,
+          "text_count": 308,
+          "candidate_counts": {
+            "images": 2225,
+            "texts": 308
+          },
+          "positive_pair_count": 1103,
+          "image_id_order_hash": "c59b4d78b665f14beedb78222ce346678e8713335601b07a3d298529b94b6442",
+          "text_id_order_hash": "2bad81ac41583392e0714698e77c1ca59551554ca5c65e996c05b1928ebc97ce",
+          "text_content_sha256": "44bad06ce72bc8d760138fc308688c029ff204bff2f0b741147e92288fedb672",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "61bcd24745ed094c",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2225,
+          "text_count": 308,
+          "candidate_counts": {
+            "images": 2225,
+            "texts": 308
+          },
+          "positive_pair_count": 1103,
+          "image_id_order_hash": "c59b4d78b665f14beedb78222ce346678e8713335601b07a3d298529b94b6442",
+          "text_id_order_hash": "2bad81ac41583392e0714698e77c1ca59551554ca5c65e996c05b1928ebc97ce",
+          "text_content_sha256": "44bad06ce72bc8d760138fc308688c029ff204bff2f0b741147e92288fedb672",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        },
+        {
+          "run_id": "80909662625e16e7",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2225,
+          "text_count": 308,
+          "candidate_counts": {
+            "images": 2225,
+            "texts": 308
+          },
+          "positive_pair_count": 1103,
+          "image_id_order_hash": "c59b4d78b665f14beedb78222ce346678e8713335601b07a3d298529b94b6442",
+          "text_id_order_hash": "2bad81ac41583392e0714698e77c1ca59551554ca5c65e996c05b1928ebc97ce",
+          "text_content_sha256": "44bad06ce72bc8d760138fc308688c029ff204bff2f0b741147e92288fedb672",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        },
+        {
+          "run_id": "900f03cfd9220d9f",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2225,
+          "text_count": 308,
+          "candidate_counts": {
+            "images": 2225,
+            "texts": 308
+          },
+          "positive_pair_count": 1103,
+          "image_id_order_hash": "c59b4d78b665f14beedb78222ce346678e8713335601b07a3d298529b94b6442",
+          "text_id_order_hash": "2bad81ac41583392e0714698e77c1ca59551554ca5c65e996c05b1928ebc97ce",
+          "text_content_sha256": "44bad06ce72bc8d760138fc308688c029ff204bff2f0b741147e92288fedb672",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_finance_en",
+      "name": "ViDoRe v3 — Finance (English)",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "fa78cb14152b3dde8c5defdc4e3ddf50de69dfeb",
+      "checksum": "b685bf2ebed295d9c34e44015b8214c8b5de6215390a6679262886373b0cb074",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "09f0c240e8ed43f2",
+          "confirmed": false
+        },
+        {
+          "run_id": "5cd9aa4300609454",
+          "confirmed": false
+        },
+        {
+          "run_id": "6ab20e0f15af3cb8",
+          "confirmed": false
+        },
+        {
+          "run_id": "8682e8c3ab9d5135",
+          "confirmed": false
+        }
+      ],
+      "image_count": 2942,
+      "expected_text_counts_by_language": {
+        "en": 309
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "09f0c240e8ed43f2",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2942,
+          "text_count": 309,
+          "candidate_counts": {
+            "images": 2942,
+            "texts": 309
+          },
+          "positive_pair_count": 1461,
+          "image_id_order_hash": "3c4c21cf960d9873e74b4f85894a602c43e6dafb93e624ef38772b678fcbc202",
+          "text_id_order_hash": "f566a32c9cd8b692e04c60c2a8dd3130efbd8f0799a0592b14aa6273e5e8a950",
+          "text_content_sha256": "1b8443bcddaa319e0610562097c156016e4a5a9902b904be498879387ee93268",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "5cd9aa4300609454",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2942,
+          "text_count": 309,
+          "candidate_counts": {
+            "images": 2942,
+            "texts": 309
+          },
+          "positive_pair_count": 1461,
+          "image_id_order_hash": "3c4c21cf960d9873e74b4f85894a602c43e6dafb93e624ef38772b678fcbc202",
+          "text_id_order_hash": "f566a32c9cd8b692e04c60c2a8dd3130efbd8f0799a0592b14aa6273e5e8a950",
+          "text_content_sha256": "1b8443bcddaa319e0610562097c156016e4a5a9902b904be498879387ee93268",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        },
+        {
+          "run_id": "6ab20e0f15af3cb8",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2942,
+          "text_count": 309,
+          "candidate_counts": {
+            "images": 2942,
+            "texts": 309
+          },
+          "positive_pair_count": 1461,
+          "image_id_order_hash": "3c4c21cf960d9873e74b4f85894a602c43e6dafb93e624ef38772b678fcbc202",
+          "text_id_order_hash": "f566a32c9cd8b692e04c60c2a8dd3130efbd8f0799a0592b14aa6273e5e8a950",
+          "text_content_sha256": "1b8443bcddaa319e0610562097c156016e4a5a9902b904be498879387ee93268",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "8682e8c3ab9d5135",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2942,
+          "text_count": 309,
+          "candidate_counts": {
+            "images": 2942,
+            "texts": 309
+          },
+          "positive_pair_count": 1461,
+          "image_id_order_hash": "3c4c21cf960d9873e74b4f85894a602c43e6dafb93e624ef38772b678fcbc202",
+          "text_id_order_hash": "f566a32c9cd8b692e04c60c2a8dd3130efbd8f0799a0592b14aa6273e5e8a950",
+          "text_content_sha256": "1b8443bcddaa319e0610562097c156016e4a5a9902b904be498879387ee93268",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_finance_fr",
+      "name": "ViDoRe v3 — Finance (French documents, English queries)",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "8a2adfda85a7967c7252129703d9b3c7c9f038a9",
+      "checksum": "333ef787236d51fffe801c76244f9726df9138c1a3adc7f675aeb83013c32bae",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "0b725bd1d942317f",
+          "confirmed": false
+        },
+        {
+          "run_id": "75f86f9b8899c90a",
+          "confirmed": false
+        },
+        {
+          "run_id": "dea9b6f7569c5d4d",
+          "confirmed": false
+        },
+        {
+          "run_id": "f79beb5d9e53334b",
+          "confirmed": false
+        }
+      ],
+      "image_count": 2384,
+      "expected_text_counts_by_language": {
+        "en": 320
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "0b725bd1d942317f",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2384,
+          "text_count": 320,
+          "candidate_counts": {
+            "images": 2384,
+            "texts": 320
+          },
+          "positive_pair_count": 1468,
+          "image_id_order_hash": "d644529ed74822e54307024e5f957c5411c84d4c5c4068850d3ccd8795a2d2fa",
+          "text_id_order_hash": "c31d9b91604b0b9ac790cfaaa5ac9bdba7331396baa2ed806b28569b7d620a02",
+          "text_content_sha256": "2a3c1a7fd4ce7ee3c6bd4a5a971ac7fa0dfdbbca067b6adc6a5af1129d639d9a",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "75f86f9b8899c90a",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2384,
+          "text_count": 320,
+          "candidate_counts": {
+            "images": 2384,
+            "texts": 320
+          },
+          "positive_pair_count": 1468,
+          "image_id_order_hash": "d644529ed74822e54307024e5f957c5411c84d4c5c4068850d3ccd8795a2d2fa",
+          "text_id_order_hash": "c31d9b91604b0b9ac790cfaaa5ac9bdba7331396baa2ed806b28569b7d620a02",
+          "text_content_sha256": "2a3c1a7fd4ce7ee3c6bd4a5a971ac7fa0dfdbbca067b6adc6a5af1129d639d9a",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        },
+        {
+          "run_id": "dea9b6f7569c5d4d",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2384,
+          "text_count": 320,
+          "candidate_counts": {
+            "images": 2384,
+            "texts": 320
+          },
+          "positive_pair_count": 1468,
+          "image_id_order_hash": "d644529ed74822e54307024e5f957c5411c84d4c5c4068850d3ccd8795a2d2fa",
+          "text_id_order_hash": "c31d9b91604b0b9ac790cfaaa5ac9bdba7331396baa2ed806b28569b7d620a02",
+          "text_content_sha256": "2a3c1a7fd4ce7ee3c6bd4a5a971ac7fa0dfdbbca067b6adc6a5af1129d639d9a",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        },
+        {
+          "run_id": "f79beb5d9e53334b",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2384,
+          "text_count": 320,
+          "candidate_counts": {
+            "images": 2384,
+            "texts": 320
+          },
+          "positive_pair_count": 1468,
+          "image_id_order_hash": "d644529ed74822e54307024e5f957c5411c84d4c5c4068850d3ccd8795a2d2fa",
+          "text_id_order_hash": "c31d9b91604b0b9ac790cfaaa5ac9bdba7331396baa2ed806b28569b7d620a02",
+          "text_content_sha256": "2a3c1a7fd4ce7ee3c6bd4a5a971ac7fa0dfdbbca067b6adc6a5af1129d639d9a",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_hr",
+      "name": "ViDoRe v3 — Human Resources",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "bc7d43d64815ed30f664168c8052106484aba7fd",
+      "checksum": "110cea97355e7eb41bab4b1407adaf72886e0dbfe805b6095ad985496d71d9b5",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "25056f43fb81934a",
+          "confirmed": false
+        },
+        {
+          "run_id": "574a1522c8501a06",
+          "confirmed": false
+        },
+        {
+          "run_id": "60a9df6bc5f5ddb5",
+          "confirmed": false
+        },
+        {
+          "run_id": "acc92fc24b8fcab2",
+          "confirmed": false
+        }
+      ],
+      "image_count": 1110,
+      "expected_text_counts_by_language": {
+        "en": 318
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "25056f43fb81934a",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1110,
+          "text_count": 318,
+          "candidate_counts": {
+            "images": 1110,
+            "texts": 318
+          },
+          "positive_pair_count": 1731,
+          "image_id_order_hash": "b421a6c2ed5cf9c5170de8f4cab2fcdcee66ee7aa6c9e50873ae52a9769f60a8",
+          "text_id_order_hash": "7e770cba7eca6d7d1a56f700c9b21d23d8e97d9590d1d1fdfae09bd323a31042",
+          "text_content_sha256": "1da6bbe0df7e9b7f813d16437258215dc92b69891e0864e8c298ac95dd2d57b0",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "574a1522c8501a06",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1110,
+          "text_count": 318,
+          "candidate_counts": {
+            "images": 1110,
+            "texts": 318
+          },
+          "positive_pair_count": 1731,
+          "image_id_order_hash": "b421a6c2ed5cf9c5170de8f4cab2fcdcee66ee7aa6c9e50873ae52a9769f60a8",
+          "text_id_order_hash": "7e770cba7eca6d7d1a56f700c9b21d23d8e97d9590d1d1fdfae09bd323a31042",
+          "text_content_sha256": "1da6bbe0df7e9b7f813d16437258215dc92b69891e0864e8c298ac95dd2d57b0",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "60a9df6bc5f5ddb5",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1110,
+          "text_count": 318,
+          "candidate_counts": {
+            "images": 1110,
+            "texts": 318
+          },
+          "positive_pair_count": 1731,
+          "image_id_order_hash": "b421a6c2ed5cf9c5170de8f4cab2fcdcee66ee7aa6c9e50873ae52a9769f60a8",
+          "text_id_order_hash": "7e770cba7eca6d7d1a56f700c9b21d23d8e97d9590d1d1fdfae09bd323a31042",
+          "text_content_sha256": "1da6bbe0df7e9b7f813d16437258215dc92b69891e0864e8c298ac95dd2d57b0",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        },
+        {
+          "run_id": "acc92fc24b8fcab2",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1110,
+          "text_count": 318,
+          "candidate_counts": {
+            "images": 1110,
+            "texts": 318
+          },
+          "positive_pair_count": 1731,
+          "image_id_order_hash": "b421a6c2ed5cf9c5170de8f4cab2fcdcee66ee7aa6c9e50873ae52a9769f60a8",
+          "text_id_order_hash": "7e770cba7eca6d7d1a56f700c9b21d23d8e97d9590d1d1fdfae09bd323a31042",
+          "text_content_sha256": "1da6bbe0df7e9b7f813d16437258215dc92b69891e0864e8c298ac95dd2d57b0",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_industrial",
+      "name": "ViDoRe v3 — Industrial",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "f732b725cf4a70803210edfe265a04f8bd5328f6",
+      "checksum": "c91295eec9532e6ce2469cfa30ff55abba045b1aa785552f8c6e147b362f414d",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "0b8123944c6a3da7",
+          "confirmed": false
+        },
+        {
+          "run_id": "29a56d1595aa519e",
+          "confirmed": false
+        },
+        {
+          "run_id": "2fa1ea8aea5e8803",
+          "confirmed": false
+        },
+        {
+          "run_id": "40e485cefdd0af1a",
+          "confirmed": false
+        }
+      ],
+      "image_count": 5244,
+      "expected_text_counts_by_language": {
+        "en": 283
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "0b8123944c6a3da7",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 5244,
+          "text_count": 283,
+          "candidate_counts": {
+            "images": 5244,
+            "texts": 283
+          },
+          "positive_pair_count": 1614,
+          "image_id_order_hash": "86910c903d261a0b3a9b20cfcad302a66b86cf39bf4234f52d9f743bff4566d9",
+          "text_id_order_hash": "7f5480a96dae591fdb42cca731855aafc987700498a30cf27f0b0f66187250c7",
+          "text_content_sha256": "e999306f93f0f38d0f337035df4e2c71a56714285ed12af3410bf80e78163b5b",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "29a56d1595aa519e",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 5244,
+          "text_count": 283,
+          "candidate_counts": {
+            "images": 5244,
+            "texts": 283
+          },
+          "positive_pair_count": 1614,
+          "image_id_order_hash": "86910c903d261a0b3a9b20cfcad302a66b86cf39bf4234f52d9f743bff4566d9",
+          "text_id_order_hash": "7f5480a96dae591fdb42cca731855aafc987700498a30cf27f0b0f66187250c7",
+          "text_content_sha256": "e999306f93f0f38d0f337035df4e2c71a56714285ed12af3410bf80e78163b5b",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "2fa1ea8aea5e8803",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 5244,
+          "text_count": 283,
+          "candidate_counts": {
+            "images": 5244,
+            "texts": 283
+          },
+          "positive_pair_count": 1614,
+          "image_id_order_hash": "86910c903d261a0b3a9b20cfcad302a66b86cf39bf4234f52d9f743bff4566d9",
+          "text_id_order_hash": "7f5480a96dae591fdb42cca731855aafc987700498a30cf27f0b0f66187250c7",
+          "text_content_sha256": "e999306f93f0f38d0f337035df4e2c71a56714285ed12af3410bf80e78163b5b",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        },
+        {
+          "run_id": "40e485cefdd0af1a",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 5244,
+          "text_count": 283,
+          "candidate_counts": {
+            "images": 5244,
+            "texts": 283
+          },
+          "positive_pair_count": 1614,
+          "image_id_order_hash": "86910c903d261a0b3a9b20cfcad302a66b86cf39bf4234f52d9f743bff4566d9",
+          "text_id_order_hash": "7f5480a96dae591fdb42cca731855aafc987700498a30cf27f0b0f66187250c7",
+          "text_content_sha256": "e999306f93f0f38d0f337035df4e2c71a56714285ed12af3410bf80e78163b5b",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_pharmaceuticals",
+      "name": "ViDoRe v3 — Pharmaceuticals",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "237ed4f43c7fb3c4df07ec4e9dd0a4366be555b0",
+      "checksum": "4a607c6c0acfeed14a36ada96852c58a416bc3dccf16b0340e96bfc5098b0b21",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "430f37845670d03f",
+          "confirmed": false
+        },
+        {
+          "run_id": "5d07867629f1ac17",
+          "confirmed": false
+        },
+        {
+          "run_id": "afececaff7147df8",
+          "confirmed": false
+        },
+        {
+          "run_id": "b558ad2052413465",
+          "confirmed": false
+        }
+      ],
+      "image_count": 2313,
+      "expected_text_counts_by_language": {
+        "en": 364
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "430f37845670d03f",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2313,
+          "text_count": 364,
+          "candidate_counts": {
+            "images": 2313,
+            "texts": 364
+          },
+          "positive_pair_count": 1732,
+          "image_id_order_hash": "7f3b144de5b851093bc2cf67b0534f8e1d1b8d5c5cd32a4938d4333d9161b27c",
+          "text_id_order_hash": "7016fc5170296ca2ce9e077156885d68f9f592500860f7347eab2826084ab3f1",
+          "text_content_sha256": "d324672e25a3cb81c970ba21874f6eb6bb201705556393536306bd929da77e4c",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        },
+        {
+          "run_id": "5d07867629f1ac17",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2313,
+          "text_count": 364,
+          "candidate_counts": {
+            "images": 2313,
+            "texts": 364
+          },
+          "positive_pair_count": 1732,
+          "image_id_order_hash": "7f3b144de5b851093bc2cf67b0534f8e1d1b8d5c5cd32a4938d4333d9161b27c",
+          "text_id_order_hash": "7016fc5170296ca2ce9e077156885d68f9f592500860f7347eab2826084ab3f1",
+          "text_content_sha256": "d324672e25a3cb81c970ba21874f6eb6bb201705556393536306bd929da77e4c",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "afececaff7147df8",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2313,
+          "text_count": 364,
+          "candidate_counts": {
+            "images": 2313,
+            "texts": 364
+          },
+          "positive_pair_count": 1732,
+          "image_id_order_hash": "7f3b144de5b851093bc2cf67b0534f8e1d1b8d5c5cd32a4938d4333d9161b27c",
+          "text_id_order_hash": "7016fc5170296ca2ce9e077156885d68f9f592500860f7347eab2826084ab3f1",
+          "text_content_sha256": "d324672e25a3cb81c970ba21874f6eb6bb201705556393536306bd929da77e4c",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "b558ad2052413465",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 2313,
+          "text_count": 364,
+          "candidate_counts": {
+            "images": 2313,
+            "texts": 364
+          },
+          "positive_pair_count": 1732,
+          "image_id_order_hash": "7f3b144de5b851093bc2cf67b0534f8e1d1b8d5c5cd32a4938d4333d9161b27c",
+          "text_id_order_hash": "7016fc5170296ca2ce9e077156885d68f9f592500860f7347eab2826084ab3f1",
+          "text_content_sha256": "d324672e25a3cb81c970ba21874f6eb6bb201705556393536306bd929da77e4c",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        }
+      ]
+    },
+    {
+      "dataset_id": "vidore_v3_physics",
+      "name": "ViDoRe v3 — Physics",
+      "split": "English test corpus, queries, and qrels",
+      "revision": "2c18ef90ab3ef93a9d86ecc6521cdae2a29f8300",
+      "checksum": "a3729eeb9859b7596ab551e75c4b560142db61b42dacc4f752189b4c397d18c8",
+      "license": "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. Cite ViDoRe v3 and the dataset source; do not redistribute page images.",
+      "license_status": "verified_attribution_required",
+      "terms_confirmations": [
+        {
+          "run_id": "4af3e5f63ac3e61d",
+          "confirmed": false
+        },
+        {
+          "run_id": "65c4937b9245bc1f",
+          "confirmed": false
+        },
+        {
+          "run_id": "7e71280c75a49c3b",
+          "confirmed": false
+        },
+        {
+          "run_id": "da9b5012ac718c53",
+          "confirmed": false
+        }
+      ],
+      "image_count": 1674,
+      "expected_text_counts_by_language": {
+        "en": 302
+      },
+      "class_count": null,
+      "retrieval_variant_evaluations": [
+        {
+          "run_id": "4af3e5f63ac3e61d",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1674,
+          "text_count": 302,
+          "candidate_counts": {
+            "images": 1674,
+            "texts": 302
+          },
+          "positive_pair_count": 2178,
+          "image_id_order_hash": "924b100b72c667b22bd1b2917d4e0192bfe0be7ca69d11339a34d5bf840ef35b",
+          "text_id_order_hash": "576c2da63f6e1e5f8bdc881cd01c5ce38819220fd2234f93eebe27ad7bd1c51d",
+          "text_content_sha256": "436fcb4a203cea7c23d85641954b98b0bd9827dbbefc344e4092d0928ad6c209",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+          "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+          "preprocessing_config_sha256": "6dc18e327c931ea32cedbb985fdb08e3ef85006def02554be80baafed1c5e390"
+        },
+        {
+          "run_id": "65c4937b9245bc1f",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1674,
+          "text_count": 302,
+          "candidate_counts": {
+            "images": 1674,
+            "texts": 302
+          },
+          "positive_pair_count": 2178,
+          "image_id_order_hash": "924b100b72c667b22bd1b2917d4e0192bfe0be7ca69d11339a34d5bf840ef35b",
+          "text_id_order_hash": "576c2da63f6e1e5f8bdc881cd01c5ce38819220fd2234f93eebe27ad7bd1c51d",
+          "text_content_sha256": "436fcb4a203cea7c23d85641954b98b0bd9827dbbefc344e4092d0928ad6c209",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "12c3eb59e9558e5798aa1f88fb6568c6be6a9f9a40faed5a826a170556a1d536"
+        },
+        {
+          "run_id": "7e71280c75a49c3b",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": 768,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1674,
+          "text_count": 302,
+          "candidate_counts": {
+            "images": 1674,
+            "texts": 302
+          },
+          "positive_pair_count": 2178,
+          "image_id_order_hash": "924b100b72c667b22bd1b2917d4e0192bfe0be7ca69d11339a34d5bf840ef35b",
+          "text_id_order_hash": "576c2da63f6e1e5f8bdc881cd01c5ce38819220fd2234f93eebe27ad7bd1c51d",
+          "text_content_sha256": "436fcb4a203cea7c23d85641954b98b0bd9827dbbefc344e4092d0928ad6c209",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+          "preprocessing_config_sha256": "13c5f119f07cdbbceefdb9b557d2f0be2d92eb0ca631ab005dfdf0f24e9b65f3"
+        },
+        {
+          "run_id": "da9b5012ac718c53",
+          "status": "completed",
+          "protocol": "p2",
+          "precision": "fp32",
+          "embedding_dimension": null,
+          "language": "en",
+          "retrieval_variant": null,
+          "retrieval_variant_source": null,
+          "image_count": 1674,
+          "text_count": 302,
+          "candidate_counts": {
+            "images": 1674,
+            "texts": 302
+          },
+          "positive_pair_count": 2178,
+          "image_id_order_hash": "924b100b72c667b22bd1b2917d4e0192bfe0be7ca69d11339a34d5bf840ef35b",
+          "text_id_order_hash": "576c2da63f6e1e5f8bdc881cd01c5ce38819220fd2234f93eebe27ad7bd1c51d",
+          "text_content_sha256": "436fcb4a203cea7c23d85641954b98b0bd9827dbbefc344e4092d0928ad6c209",
+          "source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+          "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+          "preprocessing_config_sha256": "034027960e1c8a929a03eb552f63865fc3e18c4a3e144f6052acb1843e85a6d9"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "EmbeddingGemma 2",
+      "model_id": "google/embeddinggemma-2",
+      "repository": "google/embeddinggemma-2",
+      "checkpoint_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "checkpoint_filename": "model.safetensors",
+      "checkpoint_size_bytes": 1488915288,
+      "supported_languages": [
+        "en",
+        "ja"
+      ],
+      "checkpoint_sha256": "1ff16e54c7410c6a1c8a8fddd076136fba78368eec798b45a0f9532e83b2f510",
+      "pretrained_tag": "official",
+      "license": "Apache-2.0",
+      "parameter_count": 744371488
+    },
+    {
+      "name": "OpenVLCLIP Mistral Multimodal Embed 1B (Clipstral)",
+      "model_id": "mistralai/Mistral-Multimodal-Embed-1B",
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "checkpoint_revision": "4d0e936674cff0439f1727058fcf98fc15066090",
+      "checkpoint_filename": "model.safetensors",
+      "checkpoint_size_bytes": 2483290508,
+      "supported_languages": [
+        "en",
+        "ja"
+      ],
+      "checkpoint_sha256": "6e9f872ad9de246e6822cd5b92f97a08a44893cc3055013fd78a9b24b8b931f9",
+      "pretrained_tag": "official",
+      "license": "Apache-2.0",
+      "tokenizer_license": "Apache-2.0",
+      "parameter_count": 1241620225
+    },
+    {
+      "name": "IBM Granite Embedding Vision R2 (dense)",
+      "model_id": "ibm-granite/granite-embedding-748m-vision-r2",
+      "repository": "ibm-granite/granite-embedding-748m-vision-r2",
+      "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+      "checkpoint_size_bytes": 1496834776,
+      "supported_languages": [
+        "en"
+      ],
+      "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+      "pretrained_tag": "official",
+      "license": "Apache-2.0",
+      "tokenizer_license": "Apache-2.0",
+      "parameter_count": 748282224
+    },
+    {
+      "name": "IBM Granite Embedding Vision R2 (MaxSim)",
+      "model_id": "ibm-granite/granite-embedding-748m-vision-r2",
+      "repository": "ibm-granite/granite-embedding-748m-vision-r2",
+      "checkpoint_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+      "checkpoint_size_bytes": 1496834776,
+      "supported_languages": [
+        "en"
+      ],
+      "checkpoint_sha256": "4c37756f48353f8673f3b447b0f8b6da1a187086c5824007aa14a0b9e42e66f4",
+      "pretrained_tag": "official",
+      "license": "Apache-2.0",
+      "tokenizer_license": "Apache-2.0",
+      "parameter_count": 748282224
+    }
+  ],
+  "environments": [
+    {
+      "python_version": "3.12.10",
+      "torch_version": "2.14.1+cu130",
+      "torch_cuda_version": "13.0",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "driver_version": "610.88",
+      "precision": "fp32"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "02be13732c05e58e",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_computer_science",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "8309d9051c768b3f",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_computer_science",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "d318c8b0f6d51e8e",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_computer_science",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "efb18aaada154563",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_computer_science",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "5a87704112cba4a3",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_energy",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "61bcd24745ed094c",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_energy",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "80909662625e16e7",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_energy",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "900f03cfd9220d9f",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_energy",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "09f0c240e8ed43f2",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_finance_en",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "5cd9aa4300609454",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_finance_en",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "6ab20e0f15af3cb8",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_finance_en",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "8682e8c3ab9d5135",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_finance_en",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "0b725bd1d942317f",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_finance_fr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "75f86f9b8899c90a",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_finance_fr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "dea9b6f7569c5d4d",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_finance_fr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "f79beb5d9e53334b",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_finance_fr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "25056f43fb81934a",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_hr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "574a1522c8501a06",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_hr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "60a9df6bc5f5ddb5",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_hr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "acc92fc24b8fcab2",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_hr",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "0b8123944c6a3da7",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_industrial",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "29a56d1595aa519e",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_industrial",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "2fa1ea8aea5e8803",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_industrial",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "40e485cefdd0af1a",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_industrial",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "430f37845670d03f",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_pharmaceuticals",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "5d07867629f1ac17",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_pharmaceuticals",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "afececaff7147df8",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_pharmaceuticals",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "b558ad2052413465",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_pharmaceuticals",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "4af3e5f63ac3e61d",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "mistralai/Mistral-Multimodal-Embed-1B",
+      "dataset": "vidore_v3_physics",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "65c4937b9245bc1f",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_physics",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    },
+    {
+      "run_id": "7e71280c75a49c3b",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "google/embeddinggemma-2",
+      "dataset": "vidore_v3_physics",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": 768
+    },
+    {
+      "run_id": "da9b5012ac718c53",
+      "publication_state": "active",
+      "reproducibility_mode": "strict",
+      "status": "completed",
+      "model": "ibm-granite/granite-embedding-748m-vision-r2",
+      "dataset": "vidore_v3_physics",
+      "language": "en",
+      "protocol": "p2",
+      "precision": "fp32",
+      "embedding_dimension": null
+    }
+  ],
+  "publication_lifecycle": {
+    "frozen_source_commit_sha": "5e92afaf33f0eedf604a96744f5351cc1f5a7836",
+    "state_counts": {
+      "active": 32,
+      "blocked": 0,
+      "failed": 2,
+      "historical": 0,
+      "incomplete": 0,
+      "invalid": 0,
+      "skipped": 0,
+      "superseded": 0
+    },
+    "attempt_count": 2
+  }
+}

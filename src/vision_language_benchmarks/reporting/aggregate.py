@@ -24,6 +24,7 @@ from vision_language_benchmarks.reporting.model_comparison import (
 from vision_language_benchmarks.reporting.mrl import (
     build_embedding_dimension_audit,
     build_embedding_dimension_baseline_comparison,
+    embedding_dimension_results,
     render_embedding_dimension_section,
     write_embedding_dimension_analysis,
 )
@@ -1839,12 +1840,8 @@ def generate_reports(
             if publication_states.get(result["benchmark_metadata"]["run_id"]) == "active"
             and retrieval_variant_info(result)[0] == "official_first_caption"
         ]
-        dimension_results = [
-            result
-            for result in results
-            if result["benchmark_metadata"].get("embedding_dimension") is not None
-        ]
-        if dimension_results:
+        dimension_results = embedding_dimension_results(results)
+        if len(dimension_results) == 24:
             dimension_states = {
                 result["benchmark_metadata"]["run_id"]: publication_states[
                     result["benchmark_metadata"]["run_id"]
@@ -1939,9 +1936,10 @@ def generate_reports(
             "attempt_count": len(lifecycle["attempts"]),
         }
         if baseline_input_path is not None and baseline_lifecycle_path is not None:
-            if not dimension_results:
+            if len(dimension_results) != 24:
                 raise DataIntegrityError(
-                    "Historical baseline comparison requires EmbeddingGemma dimension results."
+                    "Historical baseline comparison requires all 24 EmbeddingGemma "
+                    "dimension runs."
                 )
             previous_results = load_results(baseline_input_path)
             previous_lifecycle = _load_publication_lifecycle(baseline_lifecycle_path)
