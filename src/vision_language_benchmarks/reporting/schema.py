@@ -108,17 +108,22 @@ def validate_result(result: dict[str, Any]) -> None:
         metrics = result.get("metrics")
         if not isinstance(metrics, dict) or not metrics:
             raise ValueError("Completed results must contain measured metrics.")
+        is_vidore_v3 = result["dataset"].startswith("vidore_v3_")
         required_metrics = (
             {"acc1", "acc5"}
             if result["task"] == "classification"
-            else {
-                "image_retrieval_recall@1",
-                "image_retrieval_recall@5",
-                "image_retrieval_recall@10",
-                "text_retrieval_recall@1",
-                "text_retrieval_recall@5",
-                "text_retrieval_recall@10",
-            }
+            else (
+                {"ndcg_at_10"}
+                if is_vidore_v3
+                else {
+                    "image_retrieval_recall@1",
+                    "image_retrieval_recall@5",
+                    "image_retrieval_recall@10",
+                    "text_retrieval_recall@1",
+                    "text_retrieval_recall@5",
+                    "text_retrieval_recall@10",
+                }
+            )
         )
         if missing := required_metrics.difference(metrics):
             raise ValueError(
@@ -174,5 +179,46 @@ def validate_result(result: dict[str, Any]) -> None:
                     raise ValueError(
                         "official_first_caption text IDs must follow the ordered image IDs."
                     )
+        if is_vidore_v3:
+            image_count = metadata.get("image_count")
+            text_count = metadata.get("text_count")
+            candidates = metadata.get("candidate_counts")
+            dataset = get_dataset(result["dataset"])
+            if (
+                not isinstance(image_count, int)
+                or not isinstance(text_count, int)
+                or not isinstance(candidates, dict)
+                or candidates.get("images") != image_count
+                or candidates.get("texts") != text_count
+                or image_count != dataset.expected_images
+                or text_count != dataset.expected_text_count(result["language"])
+            ):
+                raise ValueError("Completed ViDoRe result candidate counts are inconsistent.")
+            image_ids = metadata.get("image_ids")
+            text_ids = metadata.get("text_ids")
+            if (
+                not isinstance(image_ids, list)
+                or len(image_ids) != image_count
+                or len(set(image_ids)) != image_count
+                or not isinstance(text_ids, list)
+                or len(text_ids) != text_count
+                or len(set(text_ids)) != text_count
+            ):
+                raise ValueError("Completed ViDoRe results must record unique ordered IDs.")
+            positive_count = metadata.get("positive_pair_count")
+            qrel_count = metadata.get("qrel_row_count")
+            if (
+                not isinstance(positive_count, int)
+                or not isinstance(qrel_count, int)
+                or positive_count < 1
+                or qrel_count < positive_count
+            ):
+                raise ValueError("Completed ViDoRe results must record valid qrel counts.")
+            if not metadata.get("dataset_checksum") or not metadata.get(
+                "dataset_source_file_checksums"
+            ):
+                raise ValueError(
+                    "Completed ViDoRe results must record pinned dataset file checksums."
+                )
     elif "metrics" in result:
         raise ValueError("Unsuccessful results must not contain measured metrics.")

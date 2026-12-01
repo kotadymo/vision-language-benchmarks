@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Literal
 
+from vision_language_benchmarks.datasets.vidore_v3 import VIDORE_V3_SPECS
 from vision_language_benchmarks.dinotxt_provenance import (
     DINOTXT_CHECKPOINT_REVISION,
     DINOTXT_COMPONENTS,
@@ -13,6 +14,7 @@ from vision_language_benchmarks.dinotxt_provenance import (
 
 OPENVLCLIP_V07_SOURCE_REVISION = "81c8e1df9cb02d6b9f13c4ebda9ac605a54b62eb"
 OPENVLCLIP_V09_SOURCE_REVISION = "dbcf10a560f4d33c9fe4012b1ee2772504aee147"
+OPENVLCLIP_V10_SOURCE_REVISION = "3f3010cbdddbe9f17beaf25cf0aefc38c2a58b21"
 
 ProtocolName = Literal["p0", "p1", "p2"]
 RetrievalVariant = Literal["all_captions", "official_first_caption"]
@@ -330,6 +332,53 @@ MODELS: dict[str, ModelSpec] = {
         experimental_languages=("ja",),
         weight_license_status="verified",
     ),
+    "openvlclip_granite_vision_r2": ModelSpec(
+        key="openvlclip_granite_vision_r2",
+        name="IBM Granite Embedding Vision R2 (dense)",
+        adapter="openvlclip_v10",
+        model_id="ibm-granite/granite-embedding-748m-vision-r2",
+        checkpoint_revision="7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+        pretrained_tag="official",
+        license="Apache-2.0",
+        languages=("en",),
+        supported_tasks=("retrieval",),
+        dependency_extra="openvlclip10",
+        architecture="Granite Embedding Vision R2 NaFlex, 768D query/document embeddings",
+        hf_repository="ibm-granite/granite-embedding-748m-vision-r2",
+        repository_revision=OPENVLCLIP_V10_SOURCE_REVISION,
+        tokenizer_repository="ibm-granite/granite-embedding-748m-vision-r2",
+        tokenizer_revision="7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+        tokenizer_license="Apache-2.0",
+        compatibility_note=(
+            "Uses OpenVLCLIP v0.10.0's official query-text and image-document paths, "
+            "with 768D dense cosine retrieval. Evaluated on English ViDoRe v3 only."
+        ),
+        global_embedding_dimension=768,
+        weight_license_status="verified",
+    ),
+    "openvlclip_granite_vision_r2_maxsim": ModelSpec(
+        key="openvlclip_granite_vision_r2_maxsim",
+        name="IBM Granite Embedding Vision R2 (MaxSim)",
+        adapter="openvlclip_v10",
+        model_id="ibm-granite/granite-embedding-748m-vision-r2",
+        checkpoint_revision="7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+        pretrained_tag="official",
+        license="Apache-2.0",
+        languages=("en",),
+        supported_tasks=("retrieval",),
+        dependency_extra="openvlclip10",
+        architecture="Granite Embedding Vision R2 NaFlex, 128D token multi-vectors with MaxSim",
+        hf_repository="ibm-granite/granite-embedding-748m-vision-r2",
+        repository_revision=OPENVLCLIP_V10_SOURCE_REVISION,
+        tokenizer_repository="ibm-granite/granite-embedding-748m-vision-r2",
+        tokenizer_revision="7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+        tokenizer_license="Apache-2.0",
+        compatibility_note=(
+            "Uses OpenVLCLIP v0.10.0's official 128D token multi-vectors and "
+            "MultiVectorEncoder MaxSim similarity for English ViDoRe v3 retrieval."
+        ),
+        weight_license_status="verified",
+    ),
     "rinna_ja_clip_b16": ModelSpec(
         key="rinna_ja_clip_b16",
         name="rinna Japanese CLIP ViT-B/16",
@@ -581,6 +630,25 @@ DATASETS: dict[str, DatasetSpec] = {
         ),
     ),
 }
+for _key, _vidore in VIDORE_V3_SPECS.items():
+    DATASETS[_key] = DatasetSpec(
+        key=_key,
+        name=_vidore.name,
+        task="retrieval",
+        split="English test corpus, queries, and qrels",
+        expected_images=_vidore.page_count,
+        expected_texts=_vidore.query_count,
+        expected_classes=None,
+        languages=("en",),
+        language_codes=(("en", "en"),),
+        license=(
+            "The pinned MTEB-format ViDoRe v3 dataset is published under CC BY 4.0. "
+            "Cite ViDoRe v3 and the dataset source; do not redistribute page images."
+        ),
+        source=f"https://huggingface.co/datasets/{_vidore.repository}",
+        access_status="available",
+        license_status="verified_attribution_required",
+    )
 
 
 def get_model(key: str) -> ModelSpec:

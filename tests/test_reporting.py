@@ -711,6 +711,47 @@ def test_report_generator_does_not_create_empty_chart_placeholders(tmp_path) -> 
     assert not (tmp_path / "reports" / "plots").exists()
 
 
+def test_vidore_report_includes_ndcg_and_comparison_plot(tmp_path) -> None:
+    result = make_result(
+        model_key="openvlclip_granite_vision_r2_maxsim",
+        dataset_key="vidore_v3_hr",
+        protocol="p2",
+        run_id="vidore-hr-maxsim",
+    )
+    metadata = result["benchmark_metadata"]
+    image_count = metadata["image_count"]
+    text_count = metadata["text_count"]
+    result["metrics"] = {"ndcg_at_10": 0.625}
+    metadata.update(
+        {
+            "candidate_counts": {"images": image_count, "texts": text_count},
+            "image_ids": [f"page-{index}" for index in range(image_count)],
+            "text_ids": [f"query-{index}" for index in range(text_count)],
+            "positive_pair_count": 1,
+            "qrel_row_count": 1,
+            "dataset_source_file_checksums": {
+                "english-corpus/test": "a" * 64,
+                "english-queries/test": "b" * 64,
+                "english-qrels/test": "c" * 64,
+            },
+            "token_embedding_dimension": 128,
+        }
+    )
+    input_dir = tmp_path / "raw"
+    input_dir.mkdir()
+    atomic_write_json(input_dir / "vidore-hr-maxsim.json", result)
+
+    files = generate_reports(input_dir, tmp_path / "reports")
+
+    with files["summary_csv"].open(encoding="utf-8", newline="") as stream:
+        summary = list(csv.DictReader(stream))
+    report = files["report_markdown"].read_text(encoding="utf-8")
+    assert summary[0]["ndcg_at_10_fraction"] == "0.625"
+    assert "nDCG@10" in report
+    assert "text query → page image" in report
+    assert any("vidore_v3_ndcg_at_10_p2_fp32_seed_0" in path.name for path in files.values())
+
+
 def test_publishable_report_excludes_superseded_results_and_labels_active_runs(
     tmp_path,
 ) -> None:

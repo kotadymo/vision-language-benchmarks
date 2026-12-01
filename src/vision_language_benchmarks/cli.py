@@ -92,6 +92,11 @@ def _dataset_download_estimate(dataset_key: str) -> str:
             "The official page lists 302 MiB of images, 17 MiB of captions, and a 1.3 MiB "
             "image-attribution CSV; temporary extraction space is also required."
         )
+    if dataset_key.startswith("vidore_v3_"):
+        return (
+            "Downloads the pinned English corpus, query, and qrels parquet files from "
+            "Hugging Face; non-English ViDoRe configs are not downloaded."
+        )
     return "No download size is available; this dataset is currently blocked."
 
 
@@ -112,6 +117,8 @@ def _run_plan(
 ) -> dict[str, Any]:
     model = get_model(model_key)
     dataset = get_dataset(dataset_key)
+    if dataset.key.startswith("vidore_v3_") and protocol != "p2":
+        raise ValueError("ViDoRe v3 document retrieval requires the P2 protocol.")
     resolved_embedding_dimension = resolve_embedding_dimension(
         model.key,
         embedding_dimension,

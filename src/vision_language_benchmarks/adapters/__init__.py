@@ -28,6 +28,7 @@ def create_adapter(
         "dinov2_dinotxt": "vision_language_benchmarks.adapters.dinov2_dinotxt",
         "openvlclip_v07": "vision_language_benchmarks.adapters.openvlclip_v07",
         "openvlclip_v09": "vision_language_benchmarks.adapters.openvlclip_v09",
+        "openvlclip_v10": "vision_language_benchmarks.adapters.openvlclip_v10",
         "siglip2": "vision_language_benchmarks.adapters.siglip2",
         "japanese_clip": "vision_language_benchmarks.adapters.japanese_clip",
     }

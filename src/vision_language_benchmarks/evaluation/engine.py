@@ -13,9 +13,11 @@ from PIL import Image
 from vision_language_benchmarks.adapters.base import VisionLanguageAdapter
 from vision_language_benchmarks.atomic import content_hash
 from vision_language_benchmarks.datasets.prepare import load_cifar_dataset, retrieval_items
+from vision_language_benchmarks.datasets.vidore_v3 import load_vidore_v3_data
 from vision_language_benchmarks.errors import BatchSizeExhaustedError, DataIntegrityError
 from vision_language_benchmarks.evaluation.metrics import (
     classification_metrics,
+    ndcg_at_k,
     normalize_features,
     retrieval_metrics,
 )
@@ -43,6 +45,17 @@ class EncodedBatches:
     inference_seconds: float
     batch_inference_ms: list[float]
     batch_metadata: list[dict[str, Any]]
+
+
+@dataclass(slots=True)
+class EncodedMultivectors:
+    features: list[NDArray[np.float32]]
+    batch_size_actual: int
+    oom_history: list[dict[str, Any]]
+    data_loading_seconds: float
+    preprocessing_seconds: float
+    inference_seconds: float
+    batch_inference_ms: list[float]
 
 
 @dataclass(slots=True)
@@ -221,6 +234,128 @@ def _encode_batched(
             batch_metadata=batch_metadata,
         )
     raise RuntimeError("The batch-size fallback loop ended unexpectedly.")
+
+
+def _encode_multivectors_batched(
+    *,
+    count: int,
+    load_batch: Callable[[int, int], Sequence[Any]],
+    preprocess_batch: Callable[[Sequence[Any]], Any],
+    encode_batch: Callable[[Any], Sequence[NDArray[np.float32]]],
+    batch_size: int,
+    adapter: VisionLanguageAdapter,
+    modality: str,
+    progress: Callable[[str], None] | None = None,
+) -> EncodedMultivectors:
+    if count < 1:
+        raise ValueError(f"Cannot encode an empty {modality} collection.")
+    torch = getattr(adapter, "torch", None)
+    if torch is None:
+        raise TypeError("The adapter does not expose its PyTorch runtime.")
+
+    oom_history: list[dict[str, Any]] = []
+    for candidate_size in _batch_sizes(batch_size):
+        blocks: list[NDArray[np.float32]] = []
+        batch_inference_ms: list[float] = []
+        data_loading_seconds = 0.0
+        preprocessing_seconds = 0.0
+        inference_seconds = 0.0
+        stage = "warmup"
+        warmup: Sequence[Any] = []
+        prepared: Any = None
+        try:
+            warmup = load_batch(0, min(candidate_size, count))
+            try:
+                prepared = preprocess_batch(warmup)
+                _synchronize(adapter)
+                warmup_features = encode_batch(prepared)
+                _synchronize(adapter)
+                del warmup_features
+            finally:
+                _close_images(warmup)
+                prepared = None
+
+            stage = "evaluation"
+            for start in range(0, count, candidate_size):
+                end = min(start + candidate_size, count)
+                load_started = time.perf_counter()
+                batch = load_batch(start, end)
+                data_loading_seconds += time.perf_counter() - load_started
+                try:
+                    preprocess_started = time.perf_counter()
+                    prepared = preprocess_batch(batch)
+                    _synchronize(adapter)
+                    preprocessing_seconds += time.perf_counter() - preprocess_started
+
+                    _synchronize(adapter)
+                    inference_started = time.perf_counter()
+                    features = encode_batch(prepared)
+                    _synchronize(adapter)
+                    elapsed = time.perf_counter() - inference_started
+                    inference_seconds += elapsed
+                    batch_inference_ms.append(elapsed * 1000)
+                    if len(features) != end - start:
+                        raise DataIntegrityError(
+                            f"{modality} encoder returned {len(features)} sequences for "
+                            f"{end - start} inputs."
+                        )
+                    for sequence in features:
+                        values = np.asarray(sequence, dtype=np.float32)
+                        if (
+                            values.ndim != 2
+                            or values.shape[0] == 0
+                            or values.shape[1] != 128
+                            or not np.isfinite(values).all()
+                        ):
+                            raise DataIntegrityError(
+                                f"{modality} encoder must return finite [T,128] sequences."
+                            )
+                        blocks.append(values)
+                finally:
+                    _close_images(batch)
+                    prepared = None
+                    batch = []
+                if progress and (end == count or end % max(candidate_size * 64, 1) == 0):
+                    progress(f"Encoded {end}/{count} {modality} sequences.")
+        except torch.cuda.OutOfMemoryError as error:
+            oom_history.append(
+                {
+                    "modality": modality,
+                    "batch_size": candidate_size,
+                    "stage": stage,
+                    "message": str(error).splitlines()[0],
+                }
+            )
+            blocks.clear()
+            warmup = []
+            prepared = None
+            torch.cuda.empty_cache()
+            if candidate_size == 1:
+                raise BatchSizeExhaustedError(
+                    f"CUDA ran out of memory while encoding {modality} at batch size 1.",
+                    oom_history,
+                ) from error
+            if progress:
+                progress(
+                    f"CUDA OOM while encoding {modality} at batch size {candidate_size}; "
+                    f"retrying with {max(1, candidate_size // 2)}."
+                )
+            continue
+
+        if len(blocks) != count:
+            raise DataIntegrityError(
+                f"Encoded {len(blocks)} of {count} requested {modality} sequences."
+            )
+        return EncodedMultivectors(
+            features=blocks,
+            batch_size_actual=candidate_size,
+            oom_history=oom_history,
+            data_loading_seconds=data_loading_seconds,
+            preprocessing_seconds=preprocessing_seconds,
+            inference_seconds=inference_seconds,
+            batch_inference_ms=batch_inference_ms,
+        )
+    raise RuntimeError("The multi-vector batch-size fallback loop ended unexpectedly.")
 
 
 def _image_batch_metadata(encoded: EncodedBatches) -> dict[str, Any]:
@@ -580,6 +715,251 @@ def evaluate_retrieval(
         "text_batch_inference_ms": text_batch_inference_ms,
         "retrieval_aggregation_seconds": aggregation_seconds,
         **_image_batch_metadata(image_encoded),
+    }
+    return EvaluationOutput(metrics=metrics, metadata=metadata)
+
+
+def evaluate_vidore_v3_retrieval(
+    adapter: VisionLanguageAdapter,
+    dataset_key: str,
+    language: str,
+    batch_size: int,
+    *,
+    progress: Callable[[str], None] | None = None,
+) -> EvaluationOutput:
+    if language != "en":
+        raise ValueError("ViDoRe v3 MTEB-format evaluation is restricted to English.")
+    dataset_loading_started = time.perf_counter()
+    dataset = load_vidore_v3_data(dataset_key)
+    dataset_manifest_loading_seconds = time.perf_counter() - dataset_loading_started
+    image_count = len(dataset.corpus_ids)
+    query_count = len(dataset.query_ids)
+    if not image_count or not query_count:
+        raise DataIntegrityError(f"{dataset_key} has no pages or queries.")
+
+    def load_images(start: int, end: int) -> list[Image.Image]:
+        images = dataset.corpus_images[start:end]["image"]
+        if any(not isinstance(image, Image.Image) for image in images):
+            raise DataIntegrityError(f"{dataset_key} contains a non-image corpus page.")
+        return [image.convert("RGB") for image in images]
+
+    image_batch_size_actual: int
+    text_batch_size_actual: int
+    oom_history: list[dict[str, Any]]
+    if adapter.spec.key.endswith("_maxsim"):
+        encode_images = getattr(adapter, "encode_image_multivectors", None)
+        encode_queries = getattr(adapter, "encode_query_multivectors", None)
+        if not callable(encode_images) or not callable(encode_queries):
+            raise DataIntegrityError(
+                "The registered MaxSim model does not expose its multi-vector encoders."
+            )
+        image_encoded_multivectors = _encode_multivectors_batched(
+            count=image_count,
+            load_batch=load_images,
+            preprocess_batch=adapter.preprocess_images,
+            encode_batch=encode_images,
+            batch_size=batch_size,
+            adapter=adapter,
+            modality="page multi-vectors",
+            progress=progress,
+        )
+        query_encoded_multivectors = _encode_multivectors_batched(
+            count=query_count,
+            load_batch=lambda start, end: dataset.queries[start:end],
+            preprocess_batch=lambda texts: adapter.preprocess_texts(
+                texts,
+                "retrieval",
+                language,
+            ),
+            encode_batch=encode_queries,
+            batch_size=batch_size,
+            adapter=adapter,
+            modality="query multi-vectors",
+            progress=progress,
+        )
+        aggregation_started = time.perf_counter()
+        query_batch_size = 8
+        document_batch_size = 32
+        score_oom_history: list[dict[str, Any]] = []
+        similarity = getattr(adapter, "similarity_multivectors", None)
+        if not callable(similarity):
+            raise DataIntegrityError("The registered MaxSim model has no similarity scorer.")
+        while True:
+            scores = np.empty((query_count, image_count), dtype=np.float32)
+            try:
+                for query_start in range(0, query_count, query_batch_size):
+                    query_end = min(query_start + query_batch_size, query_count)
+                    query_batch = query_encoded_multivectors.features[query_start:query_end]
+                    for document_start in range(0, image_count, document_batch_size):
+                        document_end = min(
+                            document_start + document_batch_size,
+                            image_count,
+                        )
+                        scores[query_start:query_end, document_start:document_end] = similarity(
+                            query_batch,
+                            image_encoded_multivectors.features[document_start:document_end],
+                        )
+                    if progress:
+                        progress(f"Scored {query_end}/{query_count} ViDoRe queries with MaxSim.")
+            except adapter.torch.cuda.OutOfMemoryError as error:
+                score_oom_history.append(
+                    {
+                        "modality": "MaxSim score matrix",
+                        "batch_size": query_batch_size * document_batch_size,
+                        "stage": "retrieval aggregation",
+                        "message": str(error).splitlines()[0],
+                    }
+                )
+                adapter.torch.cuda.empty_cache()
+                if document_batch_size > 1:
+                    document_batch_size = max(1, document_batch_size // 2)
+                elif query_batch_size > 1:
+                    query_batch_size = max(1, query_batch_size // 2)
+                else:
+                    raise BatchSizeExhaustedError(
+                        "CUDA ran out of memory while computing Granite MaxSim scores.",
+                        score_oom_history,
+                    ) from error
+                if progress:
+                    progress(
+                        "CUDA OOM while scoring MaxSim; retrying with "
+                        f"{query_batch_size} queries × {document_batch_size} pages."
+                    )
+                continue
+            break
+        image_batch_size_actual = image_encoded_multivectors.batch_size_actual
+        text_batch_size_actual = query_encoded_multivectors.batch_size_actual
+        oom_history = (
+            image_encoded_multivectors.oom_history
+            + query_encoded_multivectors.oom_history
+            + score_oom_history
+        )
+        image_data_loading_seconds = image_encoded_multivectors.data_loading_seconds
+        text_data_loading_seconds = query_encoded_multivectors.data_loading_seconds
+        image_preprocessing_seconds = image_encoded_multivectors.preprocessing_seconds
+        text_preprocessing_seconds = query_encoded_multivectors.preprocessing_seconds
+        image_inference_seconds = image_encoded_multivectors.inference_seconds
+        text_inference_seconds = query_encoded_multivectors.inference_seconds
+        image_batch_inference_ms = image_encoded_multivectors.batch_inference_ms
+        text_batch_inference_ms = query_encoded_multivectors.batch_inference_ms
+        query_encoding_count = query_count
+        scoring_method = "openvlclip_v0.10.0_MultiVectorEncoder_similarity_MaxSim"
+    else:
+        image_encoded = _encode_batched(
+            count=image_count,
+            load_batch=load_images,
+            preprocess_batch=adapter.preprocess_images,
+            encode_batch=adapter.encode_images,
+            batch_size=batch_size,
+            adapter=adapter,
+            modality="ViDoRe pages",
+            progress=progress,
+        )
+        text_encoded = _encode_batched(
+            count=query_count,
+            load_batch=lambda start, end: dataset.queries[start:end],
+            preprocess_batch=lambda texts: adapter.preprocess_texts(
+                texts,
+                "retrieval",
+                language,
+            ),
+            encode_batch=lambda texts: adapter.encode_texts(
+                texts,
+                "retrieval",
+                language,
+            ),
+            batch_size=batch_size,
+            adapter=adapter,
+            modality="ViDoRe queries",
+            progress=progress,
+        )
+        image_batch_size_actual = _image_batch_size_actual(
+            adapter,
+            image_encoded.batch_size_actual,
+        )
+        text_batch_size_actual = text_encoded.batch_size_actual
+        oom_history = image_encoded.oom_history + text_encoded.oom_history
+        image_data_loading_seconds = image_encoded.data_loading_seconds
+        text_data_loading_seconds = text_encoded.data_loading_seconds
+        image_preprocessing_seconds = image_encoded.preprocessing_seconds
+        text_preprocessing_seconds = text_encoded.preprocessing_seconds
+        image_inference_seconds = image_encoded.inference_seconds
+        text_inference_seconds = text_encoded.inference_seconds
+        image_batch_inference_ms = image_encoded.batch_inference_ms
+        text_batch_inference_ms = text_encoded.batch_inference_ms
+        query_encoding_count = text_encoded.features.shape[0]
+        scoring_method = "cosine_similarity_of_l2_normalized_768D_embeddings"
+
+    if not adapter.spec.key.endswith("_maxsim"):
+        aggregation_started = time.perf_counter()
+        image_features = normalize_features(image_encoded.features, "ViDoRe page features")
+        query_features = normalize_features(text_encoded.features, "ViDoRe query features")
+        scores = query_features @ image_features.T
+    metrics = ndcg_at_k(
+        scores,
+        dataset.query_ids,
+        dataset.corpus_ids,
+        dataset.qrels,
+        k=10,
+    )
+    aggregation_seconds = time.perf_counter() - aggregation_started
+
+    positive_qrel_count = int(dataset.record["positive_qrel_count"])
+    prompt_name = retrieval_prompt_name(adapter.spec.key)
+    model_policy = (
+        "official_SearchQuery_task_instruction"
+        if prompt_name == "SearchQuery"
+        else "raw_query_text_with_official_model_query_role"
+    )
+    metadata = {
+        "retrieval_variant": None,
+        "image_count": image_count,
+        "text_count": query_count,
+        "text_encoding_count": query_encoding_count,
+        "candidate_counts": {"images": image_count, "texts": query_count},
+        "class_count": None,
+        "dataset_manifest_loading_seconds": dataset_manifest_loading_seconds,
+        "image_id_scheme": "ordered corpus IDs from english-corpus/test",
+        "image_ids": dataset.corpus_ids,
+        "image_id_order_hash": content_hash(dataset.corpus_ids),
+        "text_id_scheme": "ordered query IDs from english-queries/test",
+        "text_ids": dataset.query_ids,
+        "text_id_order_hash": content_hash(dataset.query_ids),
+        "text_content_sha256": content_hash(
+            list(zip(dataset.query_ids, dataset.queries, strict=True))
+        ),
+        "positive_pair_count": positive_qrel_count,
+        "qrel_row_count": dataset.record["qrel_row_count"],
+        "filtered_non_english_qrel_count": dataset.record[
+            "filtered_non_english_qrel_count"
+        ],
+        "retrieval_direction": "English text query to document-page image",
+        "retrieval_metric": "macro nDCG@10 with graded qrels",
+        "retrieval_scoring_method": scoring_method,
+        "maxsim_query_batch_size": (
+            query_batch_size if adapter.spec.key.endswith("_maxsim") else None
+        ),
+        "maxsim_document_batch_size": (
+            document_batch_size if adapter.spec.key.endswith("_maxsim") else None
+        ),
+        "prompt_policy": "vidore_v3_english_query_to_page_retrieval_v1",
+        "prompt_name": prompt_name,
+        "task_prompt": model_policy,
+        "template_hash": None,
+        "classnames_hash": None,
+        "batch_size_actual": min(image_batch_size_actual, text_batch_size_actual),
+        "image_batch_size_actual": image_batch_size_actual,
+        "text_batch_size_actual": text_batch_size_actual,
+        "oom_history": oom_history,
+        "data_loading_seconds": image_data_loading_seconds + text_data_loading_seconds,
+        "preprocessing_seconds": image_preprocessing_seconds + text_preprocessing_seconds,
+        "inference_seconds": image_inference_seconds + text_inference_seconds,
+        "image_inference_seconds": image_inference_seconds,
+        "text_inference_seconds": text_inference_seconds,
+        "batch_inference_ms": image_batch_inference_ms + text_batch_inference_ms,
+        "image_batch_inference_ms": image_batch_inference_ms,
+        "text_batch_inference_ms": text_batch_inference_ms,
+        "retrieval_aggregation_seconds": aggregation_seconds,
     }
     return EvaluationOutput(metrics=metrics, metadata=metadata)
 

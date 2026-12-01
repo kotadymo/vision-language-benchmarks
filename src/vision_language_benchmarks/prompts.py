@@ -42,7 +42,40 @@ def model_input_policy(
     model_key: str,
     task: str,
     protocol: ProtocolName,
+    dataset_key: str | None = None,
 ) -> dict[str, Any] | None:
+    if dataset_key is not None and dataset_key.startswith("vidore_v3_"):
+        if task != "retrieval" or protocol != "p2":
+            raise ValueError("ViDoRe v3 uses P2 text-query-to-page retrieval.")
+        if model_key in {
+            "openvlclip_granite_vision_r2",
+            "openvlclip_granite_vision_r2_maxsim",
+        }:
+            return {
+                "name": "vidore_v3_granite_query_page_v1",
+                "query": "OpenVLCLIP encode_texts() query route; raw English query",
+                "document": "OpenVLCLIP encode_image() document route; NaFlex page image",
+                "scoring": (
+                    "MultiVectorEncoder MaxSim over valid 128D token vectors"
+                    if model_key.endswith("_maxsim")
+                    else "cosine similarity over normalized 768D single vectors"
+                ),
+            }
+        if model_key == "embeddinggemma2":
+            return {
+                "name": "vidore_v3_embeddinggemma_searchquery_v1",
+                "query": "official SearchQuery task instruction",
+                "document": "image embedding from the model's official image encoder",
+                "scoring": "cosine similarity over normalized single vectors",
+            }
+        if model_key == "openvlclip_clipstral":
+            return {
+                "name": "vidore_v3_clipstral_query_page_v1",
+                "query": "OpenVLCLIP encode_texts() on the unmodified English query",
+                "document": "OpenVLCLIP encode_image() on the document page image",
+                "scoring": "cosine similarity over normalized single vectors",
+            }
+        return None
     if model_key != "openvlclip_qwen3_vl_embedding_2b":
         return None
     if task == "classification":

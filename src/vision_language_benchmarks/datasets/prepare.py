@@ -27,6 +27,10 @@ from vision_language_benchmarks.datasets.downloader import (
     safe_extract_tar,
     safe_extract_zip,
 )
+from vision_language_benchmarks.datasets.vidore_v3 import (
+    VIDORE_V3_SPECS,
+    prepare_vidore_v3_dataset,
+)
 from vision_language_benchmarks.errors import (
     DataIntegrityError,
     DatasetUnavailableError,
@@ -922,4 +926,6 @@ def prepare_dataset(
             progress=progress,
             confirm_data_terms=confirm_data_terms,
         )
+    if dataset_key in VIDORE_V3_SPECS:
+        return prepare_vidore_v3_dataset(dataset_key)
     raise DatasetUnavailableError(f"No acquisition method is registered for {dataset_key!r}.")
